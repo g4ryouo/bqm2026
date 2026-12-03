@@ -1612,15 +1612,6 @@ const PROPS=(()=>{const G=new THREE.Group();sceneMain.add(G);const defs={};let c
       D.position.set(sh-out*3.4,-.05+sh*.6,-2.6);D.rotation.set(-.15,0,.04);
       const ff=fall*fall;st.position.set(.25*(1-ff)+.6*lift,-.1+(1-ff)*1.0+lift*1.5,lerp(.8,.02,ff)+lift*.25);st.rotation.set(Math.PI/2-.55*(1-ff)-.5*lift,0,.12);st.scale.setScalar(.8);st.visible=p<.75;ink.material.opacity=hit?1:0;};});
 
-  // 14 RQ1: an EC line and a fraud line twist around each other, then let go
-  def('14',g=>{const mk=(ph,col)=>{const pts=[];for(let i=0;i<=200;i++){const u=i/200,a=u*Math.PI*9+ph,r=.26*(1-u*.2);pts.push(V3(Math.cos(a)*r,Math.sin(a)*r-.08,lerp(-16,-1.6,u)));}
-      const geo=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),600,.045,10,false);const m=new THREE.Mesh(geo,BAS({color:col,transparent:true}));g.add(m);return m;};
-    const A=mk(0,0x2F6DB5),B2=mk(Math.PI,0xE8833A);
-    const lab=new THREE.Mesh(new THREE.PlaneGeometry(1.0,.127),BAS({transparent:true,map:canvasTex(1100,140,(x,w,h)=>{setFont(x,760,58,'semi-expanded');x.textAlign='center';x.fillStyle='#2F6DB5';x.fillText('EC',w/2-260,90);
-      x.fillStyle='#14213D';x.fillText('×',w/2-150,90);x.fillStyle='#E8833A';x.fillText('FRAUD',w/2-20,90);x.fillStyle='#14213D';x.textAlign='left';x.fillText('· in step?',w/2+120,90);})}));lab.position.set(.4,.36,-2.6);g.add(lab);
-    return p=>{const k=sm(p/.55);[A,B2].forEach(m=>{m.geometry.setDrawRange(0,Math.floor(m.geometry.index.count*k/3)*3);m.material.opacity=1-sm((p-.8)/.2);});
-      g.children.forEach(c=>{if(c!==lab)c.rotation.z=p*3;});A.position.x=.55-sm((p-.6)/.3)*.9;B2.position.x=.55+sm((p-.6)/.3)*.9;lab.material.opacity=sm((p-.2)/.15)*(1-sm((p-.8)/.15));};});
-
   // chapter 4 results: a card terminal prints the result slip
   def('c4',g=>{const T=new THREE.Group();g.add(T);const dark=STD({color:0x1F2E52,roughness:.4,metalness:.3});
     const body=new THREE.Mesh(new THREE.BoxGeometry(.9,.26,.42),dark);T.add(body);const slot=new THREE.Mesh(new THREE.BoxGeometry(.66,.02,.02),BAS({color:0x0B1020}));slot.position.set(0,-.13,.2);T.add(slot);
