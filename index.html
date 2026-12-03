@@ -1521,9 +1521,7 @@ function drawCard(x,w,h,c){x.fillStyle='#FFFDF9';x.fillRect(0,0,w,h);x.textAlign
 const PROPS=(()=>{const G=new THREE.Group();sceneMain.add(G);const defs={};let cur=null,T0=-1,dur=1;
   const STD=(o)=>new THREE.MeshStandardMaterial(Object.assign({fog:false,roughness:.6},o)),BAS=(o)=>new THREE.MeshBasicMaterial(Object.assign({fog:false},o));
   const sm=x=>{x=clamp(x);return x*x*(3-2*x);},rnd=(a,b)=>a+Math.random()*(b-a);
-  const def=(k,build,min)=>{const g=new THREE.Group();g.visible=false;G.add(g);defs[k]={g,upd:build(g),min:min||0};};
-  const HS=n=>{const x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x);};
-  const PL=(w,h,mat,x,y,z)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);m.position.set(x||0,y||0,z||0);return m;};
+  const def=(k,build)=>{const g=new THREE.Group();g.visible=false;G.add(g);defs[k]={g,upd:build(g)};};
 
   // 03 reviewers: a team pops up, then hurries off to work
   def('03',g=>{const N=11,body=new THREE.CapsuleGeometry(.085,.2,4,10),head=new THREE.SphereGeometry(.075,16,12),desk=new THREE.BoxGeometry(.26,.03,.16);
@@ -1626,106 +1624,7 @@ const PROPS=(()=>{const G=new THREE.Group();sceneMain.add(G);const defs={};let c
     const pg=new THREE.PlaneGeometry(.62,1.55);pg.translate(0,-.775,0);const paper=new THREE.Mesh(pg,BAS({map:rt,side:THREE.DoubleSide}));paper.position.set(0,-.13,.2);T.add(paper);
     return p=>{const pop=EB(p,0,.25),k=sm((p-.18)/.5),out=Math.pow(sm((p-.8)/.2),1.6);T.position.set(0,lerp(1.4,.62,Math.min(pop,1.04))+out*1.6-.15,-3.7);T.rotation.x=.2;
       paper.scale.y=Math.max(.001,k);rt.repeat.y=Math.max(.001,k);rt.offset.y=1-k;paper.rotation.x=-.08*Math.sin(p*9)*k;};});
-
-  // 04 research questions: a cursor types the two questions, Enter sends them to the panel
-  def('04',g=>{const L1='RQ1  Are EC activity and fraud linked?',L2='RQ2  Does EC data improve the forecast?',N=L1.length+L2.length;
-    const bar=PL(1.7,.42,BAS({color:0x14213D,transparent:true}),0,0,-2.6);g.add(bar);
-    const tx=canvasTex(1700,420,()=>{});const tm=PL(1.7,.42,BAS({transparent:true,map:tx}),0,0,-2.598);g.add(tm);let last=-1;
-    const draw=(n,cur)=>(x,w,h)=>{setFont(x,700,58);x.textBaseline='middle';const a=L1.slice(0,n),b=L2.slice(0,Math.max(0,n-L1.length));
-      x.fillStyle='#E8833A';x.fillText('>',50,140);if(n>=L1.length)x.fillText('>',50,290);x.fillStyle='#FFFFFF';x.fillText(a,110,140);x.fillText(b,110,290);
-      if(cur){const on2=n>=L1.length;x.fillStyle='#E8833A';x.fillRect(122+x.measureText(on2?b:a).width,on2?260:110,28,60);}};
-    return p=>{const k=clamp(p/.55),n=Math.floor(k*N),bl=Math.floor(p*12)%2===0,key=n*2+(bl?1:0);if(key!==last){last=key;redraw(tx,draw(n,k<1||bl));}
-      const inn=sm(p/.08),out=Math.pow(sm((p-.66)/.3),1.4);bar.material.color.setHex(p>.57&&p<.64?0x2F6DB5:0x14213D);
-      [bar,tm].forEach(m=>{m.position.x=-out*2.6;m.position.y=(1-inn)*-.3;m.scale.setScalar(1-out*.5);m.material.opacity=inn*(1-out);});};},2.6);
-
-  // 06 data: an NCCC sheet flies in and the camera dives into the latest fraud cell
-  def('06',g=>{const W=1.6,H=1.0,hiR=8;
-    const tex=canvasTex(1600,1000,(x,w,h)=>{x.fillStyle='#FFFFFF';x.fillRect(0,0,w,h);x.fillStyle='#14213D';x.fillRect(0,0,w,110);x.fillStyle='#FFFFFF';setFont(x,760,50,'semi-expanded');x.fillText('NCCC · monthly card statistics',50,72);
-      x.fillStyle='#6B7280';setFont(x,700,36);x.fillText('Month',60,165);x.fillText('EC transactions',420,165);x.fillText('Fraud cases',1100,165);x.fillStyle='#D6D0C4';x.fillRect(40,190,w-80,3);
-      for(let i=0;i<9;i++){const y=200+i*86;x.fillStyle=i%2?'#FFFFFF':'#F7F4EE';x.fillRect(40,y,w-80,86);x.fillStyle='#14213D';setFont(x,600,36);x.fillText((2014+i*1.5|0)+'/'+(i%2?'07':'01'),60,y+56);
-        x.fillStyle='#2F6DB5';x.fillRect(420,y+30,60+i*i*7.5,26);if(i!==hiR){x.fillStyle='#E8833A';x.fillRect(1100,y+30,120+((i*37)%5)*28+i*12,26);}}
-      const y=200+hiR*86;x.fillStyle='#FCE3CF';x.fillRect(1080,y+4,480,78);x.strokeStyle='#C8611E';x.lineWidth=8;x.strokeRect(1080,y+4,480,78);x.fillStyle='#C8611E';setFont(x,800,40);x.fillText('2026/08 ←',1110,y+58);});
-    const m=PL(W,H,BAS({map:tex,transparent:true,side:THREE.DoubleSide}));g.add(m);const lx=(1320/1600-.5)*W,ly=(.5-(200+hiR*86+43)/1000)*H;
-    return p=>{const a=sm(p/.3),c=sm((p-.34)/.14),dive=Math.pow(clamp((p-.46)/.46),2.2),sc=lerp(.6,1,a)*Math.exp(dive*4.4);
-      m.scale.setScalar(sc);m.position.set(-lx*sc*c+(1-a)*1.2,-ly*sc*c-(1-a)*.4,lerp(-6,-2.7,a));m.rotation.set(lerp(-.7,0,a),lerp(-.4,0,a),0);m.material.opacity=1-sm((p-.84)/.16);};},2.4);
-
-  // 07 data quality: broken rows glitch across the view, then a scan line cleans them
-  def('07',g=>{const words=['MISSING VALUE','DEFINITION CHANGE 2019','OUTLIER','DUPLICATE MONTH'];
-    const bands=[...Array(11)].map((_,i)=>{let mat;if(i<4)mat=BAS({transparent:true,opacity:.85,map:canvasTex(1600,64,(x,w,h)=>{x.fillStyle='#D23A3A';x.fillRect(0,0,w,h);x.fillStyle='#FFFFFF';x.font="700 40px 'Courier New',monospace";
-        for(let k=0;k<4;k++)x.fillText('✕ '+words[i],20+k*420,46);})});else mat=BAS({transparent:true,opacity:.45,color:i%3?0xD23A3A:0x2F9FD0});
-      const b=PL(3.4,i<4?.07:.02+HS(i)*.06,mat,0,0,-2.3);g.add(b);return b;});
-    const line=PL(3.6,.012,BAS({color:0x2FA66A,transparent:true}),0,0,-2.29);g.add(line);
-    const ok=PL(.9,.12,BAS({transparent:true,map:canvasTex(900,120,(x,w,h)=>{x.fillStyle='#2FA66A';setFont(x,800,64,'semi-expanded');x.textAlign='center';x.fillText('✓ DATA CLEANED',w/2,84);})}),.2,-.05,-2.3);g.add(ok);
-    return p=>{const seed=Math.floor(p*34),sy=p<.48?9:lerp(.9,-.9,sm((p-.48)/.3));bands.forEach((b,i)=>{b.position.y=(HS(seed*13+i)-.5)*1.5;b.position.x=(HS(seed*7+i)-.5)*.3;
-        b.visible=p<.84&&HS(seed*31+i)>.3&&b.position.y<sy;});line.visible=p>.48&&p<.8;line.position.y=sy;
-      ok.material.opacity=sm((p-.62)/.1)*(1-sm((p-.86)/.12));ok.position.y=-.05+sm((p-.62)/.2)*.05;};},2.2);
-
-  // 11 fraud amount: a big NT$ counter rolls through 2014, the 2023 peak and 2026
-  def('11',g=>{const tx=canvasTex(1500,460,()=>{});const pl=PL(1.62,.56,BAS({color:0xFFFDF9,transparent:true}),.12,0,-2.61);g.add(pl);const m=PL(1.5,.46,BAS({transparent:true,map:tx}),.12,.02,-2.6);g.add(m);
-    const coin=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.025,48),STD({color:0xE2B34A,emissive:0x5A3E0C,metalness:.5,roughness:.3}));coin.position.set(-.82,.06,-2.55);g.add(coin);
-    const SG=[[0,.22,0,1855,'2014'],[.3,.5,1855,5437,'2023 · peak'],[.58,.74,5437,3577,'2026*']];let last='';
-    return p=>{let v=0,lab='';SG.forEach(([a,b,f,t,l])=>{if(p>=a){v=lerp(f,t,sm((p-a)/(b-a)));lab=l;}});const str='NT$'+Math.round(v).toLocaleString('en-US');
-      if(str+lab!==last){last=str+lab;redraw(tx,(x,w,h)=>{x.textAlign='center';x.fillStyle='#14213D';setFont(x,800,190,'semi-expanded');x.fillText(str,w/2,230);
-        setFont(x,700,54);x.fillStyle='#C8611E';x.fillText(lab,w/2,330);setFont(x,500,40);x.fillStyle='#6B7280';x.fillText('average fraud per case',w/2,410);});}
-      const inn=EB(p,0,.18),out=sm((p-.84)/.16);m.material.opacity=1-out;m.position.y=.02+(1-Math.min(1,inn))*-.3+out*.4;pl.material.opacity=.94*(1-out)*Math.min(1,inn);pl.position.y=m.position.y-.02;
-      coin.rotation.set(Math.PI/2,0,p*26);coin.position.y=.06+Math.abs(Math.sin(p*18))*.08*(1-out);coin.visible=out<.95;coin.scale.setScalar(Math.max(.001,Math.min(1,inn)*(1-out)));};},2.8);
-
-  // 12 model ladder: one card per model is dealt into a rising row
-  def('12',g=>{const C=[['M0','Naive benchmarks','#9AA3B2'],['M1','Trend + month','#6B7280'],['M2','M1 + EC','#C8611E'],['M3','SARIMA','#1F2E52'],['M4','SARIMAX = M3 + EC','#C8611E'],['RF','Random forest','#6B7280']];
-    const cards=C.map(([n,d,c],i)=>{const m=PL(.34,.48,BAS({side:THREE.DoubleSide,transparent:true,map:canvasTex(340,480,(x,w,h)=>{x.fillStyle='#FFFDF9';x.fillRect(0,0,w,h);x.strokeStyle='#D6D0C4';x.lineWidth=4;x.strokeRect(2,2,w-4,h-4);
-      x.fillStyle=c;x.fillRect(0,0,w,190);x.fillStyle='#FFFFFF';x.textAlign='center';setFont(x,800,110,'semi-expanded');x.fillText(n,w/2,140);x.fillStyle='#14213D';setFont(x,600,32);
-      wrapLines(x,d,w-40).forEach((l,j)=>x.fillText(l,w/2,260+j*42));x.fillStyle='#6B7280';setFont(x,500,26);x.fillText('step '+(i+1),w/2,440);})}));g.add(m);return m;});
-    return p=>{const out=p>.78?Math.pow(sm((p-.78)/.22),1.5):0;cards.forEach((m,i)=>{const k=sm((p-.04-i*.07)/.2),o=clamp(out*1.6-i*.1);
-      m.position.set(lerp(1.5,(i-2.5)*.33-.12,k),lerp(-.95,-.2+i*.05,k)-o*1.6,lerp(-2.2,-2.9,k));m.rotation.set(0,lerp(-1.2,0,k)+o*1.5,lerp(.8,-(i-2.5)*.03,k));m.visible=k>0;m.material.opacity=1-o;});};},2.4);
-
-  // 14 RQ1: EC and fraud circles slide together; the overlap opens into the scene
-  def('14',g=>{const S=new THREE.Group();S.position.z=-2.8;g.add(S);const mk=(col,t,sd)=>{const c=new THREE.Mesh(new THREE.CircleGeometry(.42,72),BAS({color:col,transparent:true,opacity:.72,depthWrite:false}));S.add(c);
-      const l=PL(.5,.12,BAS({transparent:true,depthWrite:false,map:canvasTex(500,120,(x,w,h)=>{x.fillStyle='#FFFFFF';setFont(x,800,72,'semi-expanded');x.textAlign='center';x.fillText(t,w/2,88);})}),sd*.16,0,.01);c.add(l);return c;};
-    const A=mk(0x2F6DB5,'EC',-1),B=mk(0xE8833A,'FRAUD',1);
-    const lab=PL(1.2,.12,BAS({transparent:true,depthWrite:false,map:canvasTex(1200,120,(x,w,h)=>{x.fillStyle='#14213D';setFont(x,760,60,'semi-expanded');x.textAlign='center';x.fillText('SAME MONTH: LINKED',w/2,84);})}),0,-.56,.02);S.add(lab);
-    return p=>{const a=sm(p/.34),ox=lerp(1.7,.25,a),o=Math.pow(sm((p-.62)/.38),1.6);A.position.x=-ox;B.position.x=ox;S.scale.setScalar(1+o*7);
-      [A,B].forEach(c=>{c.material.opacity=.72*(1-o);c.children[0].material.opacity=1-o;});lab.material.opacity=sm((p-.32)/.1)*(1-sm((p-.6)/.1));};},2.4);
-
-  // 15 accuracy: each model throws a dart, distance from the bullseye = 36-month error
-  def('15',g=>{const BX=.1,BY=.1,BZ=-3.4,BR=.56;
-    const board=PL(BR*2,BR*2,BAS({transparent:true,map:canvasTex(800,800,(x,w,h)=>{const r=[400,330,260,190,120,55];r.forEach((rr,i)=>{x.beginPath();x.arc(400,400,rr,0,Math.PI*2);x.fillStyle=i%2?'#F7F4EE':'#1F2E52';x.fill();});
-      x.beginPath();x.arc(400,400,22,0,Math.PI*2);x.fillStyle='#C8611E';x.fill();})}),BX,BY,BZ);g.add(board);
-    const cap=PL(1.3,.1,BAS({transparent:true,map:canvasTex(1300,100,(x,w,h)=>{x.fillStyle='#14213D';setFont(x,700,52);x.textAlign='center';x.fillText('distance from centre = error (36-month MAE)',w/2,70);})}),BX,BY-BR-.1,BZ);g.add(cap);
-    const D=[['M0b',11633,2.4],['RF',10938,.5],['M1',9990,3.6],['M0a',9496,5.3],['SARIMA',8104,1.2]];const sh=new THREE.CylinderGeometry(.007,.007,.24,8),tp=new THREE.ConeGeometry(.014,.05,10);
-    const ds=D.map(([n,v,an],i)=>{const last=i===D.length-1,d=new THREE.Group(),mat=STD({color:last?0xC8611E:0x6B7280}),a=new THREE.Mesh(sh,mat),t=new THREE.Mesh(tp,STD({color:0x9AA3B2,metalness:.6}));
-      a.rotation.x=Math.PI/2;a.position.z=.12;t.rotation.x=-Math.PI/2;t.position.z=-.02;d.add(a,t);const fl=PL(.06,.06,BAS({color:last?0xE8833A:0x1F2E52,side:THREE.DoubleSide}),0,0,.24);fl.rotation.y=Math.PI/2;d.add(fl);
-      const lb=PL(.36,.08,BAS({transparent:true,map:canvasTex(360,80,(x,w,h)=>{x.fillStyle=last?'#C8611E':'#14213D';x.fillRect(0,0,w,h);x.fillStyle='#FFFFFF';setFont(x,760,40);x.textAlign='center';x.fillText(n+' · '+(v/1000).toFixed(1)+'k',w/2,56);})}),.22,.06,0);d.add(lb);
-      const rr=clamp((v-7700)/4300)*BR*.92;d.userData={tx:BX+Math.cos(an)*rr,ty:BY+Math.sin(an)*rr,t0:.06+i*.13,lb};g.add(d);return d;});
-    return p=>{const out=sm((p-.86)/.14);ds.forEach(d=>{const u=d.userData,k=clamp((p-u.t0)/.11),e=1-Math.pow(1-k,2);d.visible=p>=u.t0;
-        d.position.set(lerp(.9,u.tx,e),lerp(-.7,u.ty,e)+Math.sin(Math.PI*k)*.25,lerp(-.4,BZ+.03,e));u.lb.visible=k>=1;});
-      const hit=clamp((p-.58-.11)/.12);board.scale.setScalar(1+Math.sin(Math.PI*hit)*.05);[board,cap].forEach(m=>{m.material.opacity=1-out;});ds.forEach(d=>{d.position.y-=out*1.4;});board.position.y=BY-out*1.4;cap.position.y=BY-BR-.1-out*1.4;};},2.8);
-
-  // 16 RQ2: plug in the +EC booster, the error gauge barely moves
-  def('16',g=>{const DW=1.2,DH=.69,cy=(.5-470/520)*DH+.12,rad=400/900*DW;
-    const dial=PL(DW,DH,BAS({transparent:true,map:canvasTex(900,521,(x,w,h)=>{const segs=['#2FA66A','#8DBF4A','#E8C23A','#E8833A','#D23A3A'];segs.forEach((c,i)=>{x.beginPath();x.arc(450,470,400,Math.PI+i*Math.PI/5,Math.PI+(i+1)*Math.PI/5);x.lineWidth=60;x.strokeStyle=c;x.stroke();});
-      x.fillStyle='#FFFDF9';x.beginPath();x.arc(450,470,368,Math.PI,0);x.fill();x.fillStyle='#14213D';setFont(x,760,46);x.textAlign='center';x.fillText('FORECAST ERROR',450,330);setFont(x,500,34);x.fillStyle='#6B7280';x.fillText('SARIMA, 36-month MAE',450,385);})}),0,.12,-2.8);g.add(dial);
-    const ng=new THREE.Group();ng.position.set(0,cy,-2.79);g.add(ng);const nd=new THREE.Mesh(new THREE.BoxGeometry(.014,rad*.92,.006),BAS({color:0x14213D}));nd.position.y=rad*.46;ng.add(nd);
-    const hub=new THREE.Mesh(new THREE.CircleGeometry(.03,24),BAS({color:0x14213D}));hub.position.set(0,cy,-2.785);g.add(hub);
-    const chip=PL(.3,.13,BAS({transparent:true,map:canvasTex(300,130,(x,w,h)=>{x.fillStyle='#C8611E';x.fillRect(0,0,w,h);x.fillStyle='#FFFFFF';setFont(x,800,78,'semi-expanded');x.textAlign='center';x.fillText('+EC',w/2,96);})}));g.add(chip);
-    const res=PL(1.1,.17,BAS({transparent:true,map:canvasTex(1100,170,(x,w,h)=>{x.textAlign='center';x.fillStyle='#14213D';setFont(x,800,96,'semi-expanded');x.fillText('8,190 → 8,104  (−1%)',w/2,100);setFont(x,500,40);x.fillStyle='#6B7280';x.fillText('not significant, p = 0.33',w/2,158);})}),0,cy-.17,-2.78);g.add(res);
-    const ang=v=>lerp(Math.PI/2*.92,-Math.PI/2*.92,v);
-    return p=>{const pl=sm((p-.12)/.22);chip.position.set(lerp(1.3,.5,pl),lerp(.55,.22,pl),-2.75);chip.rotation.z=lerp(.6,-.2,pl);const t=p-.36;
-      const v=.55-(p>.36?.012*sm(t/.3)+Math.exp(-t*9)*Math.sin(t*60)*.05:0);ng.rotation.z=ang(v);res.material.opacity=sm((p-.5)/.1);
-      const out=sm((p-.86)/.14);[dial,chip,res].forEach(m=>{m.material.opacity=Math.min(m===res?res.material.opacity:1,1-out);});g.position.y=0;ng.position.y=cy-out*1.4;hub.position.y=cy-out*1.4;dial.position.y=.12-out*1.4;res.position.y=cy-.17-out*1.4;nd.visible=hub.visible=out<.9;};},2.6);
-
-  // 19 close: the whole world irises down to one point, the point becomes a cursor, the cursor types the last line
-  def('19',g=>{const RS=new THREE.Vector2();const U={r:{value:2},res:{value:RS},op:{value:1},col:{value:new THREE.Color(0x0E1730)}};
-    const veil=PL(3,3,new THREE.ShaderMaterial({uniforms:U,transparent:true,depthTest:false,depthWrite:false,fog:false,vertexShader:'void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-      fragmentShader:'uniform float r,op;uniform vec2 res;uniform vec3 col;void main(){vec2 q=(gl_FragCoord.xy-res*.5)/res.y;float a=smoothstep(r-.003,r+.003,length(q));gl_FragColor=vec4(col,a*op);}'}),0,0,-.5);veil.renderOrder=998;g.add(veil);
-    const dot=new THREE.Mesh(new THREE.CircleGeometry(.004,24),BAS({color:0xFFFFFF,transparent:true,depthTest:false}));dot.position.z=-.49;dot.renderOrder=999;g.add(dot);
-    const T='Questions?',tx=canvasTex(1000,200,()=>{});const tm=PL(.25,.05,BAS({transparent:true,depthTest:false,map:tx}),0,0,-.49);tm.renderOrder=999;g.add(tm);let last=-1;
-    return p=>{R.getDrawingBufferSize(RS);const cl=Math.pow(sm(p/.3),1.3),op=sm((p-.72)/.26);U.r.value=p<.72?lerp(1.2,0,cl):lerp(0,1.2,Math.pow(op,1.6));U.op.value=1;
-      dot.visible=p>.28&&p<.4;dot.scale.setScalar(1+Math.sin(clamp((p-.28)/.12)*Math.PI)*1.5);
-      const n=Math.floor(clamp((p-.42)/.2)*T.length),bl=Math.floor(p*10)%2===0,key=p<.4?-1:n*2+(bl?1:0);
-      if(key!==last){last=key;redraw(tx,(x,w,h)=>{if(key<0)return;x.fillStyle='#FFFFFF';setFont(x,700,110);x.textAlign='left';x.textBaseline='middle';const sTxt=T.slice(0,n),tw=x.measureText(T).width,x0=(w-tw)/2;
-        x.fillText(sTxt,x0,100);if(bl||n<T.length){x.fillStyle='#E8833A';x.fillRect(x0+x.measureText(sTxt).width+8,45,14,110);}});}
-      tm.visible=p>=.4;tm.material.opacity=1-sm((p-.74)/.12);};},3.6);
-  function start(k,d){const D=defs[k];if(!D)return false;if(cur)cur.g.visible=false;cur=D;T0=now();dur=Math.max(d,D.min);D.g.visible=true;return true;}
+  function start(k,d){const D=defs[k];if(!D)return false;if(cur)cur.g.visible=false;cur=D;T0=now();dur=d;D.g.visible=true;return true;}
   function stop(){if(cur){cur.g.visible=false;cur=null;$('alarm').style.opacity=0;}}
   function update(){if(!cur)return;const p=(now()-T0)/dur;if(p>1){stop();return;}G.position.copy(camera.position);G.quaternion.copy(camera.quaternion);G.updateMatrixWorld(true);cur.upd(p);}
   function left(){return cur?Math.max(0,dur-(now()-T0)):0;}
