@@ -19,12 +19,12 @@ body.idle{cursor:none}
 #stage{outline:none;touch-action:none}#ov{pointer-events:none}#flat{z-index:1}
 #ui{position:fixed;inset:0;pointer-events:none;z-index:2}
 [hidden]{display:none!important}
-#fadeov{position:fixed;inset:0;z-index:1;pointer-events:none;background:#F3EEE4;opacity:0}
-#panel .chip{display:inline-block;margin-bottom:calc(var(--u)*.8);padding:.28em .8em;border-radius:99px;background:var(--navy);color:#F7F6F2;font-weight:700;font-size:calc(var(--u)*.95);letter-spacing:.08em}
-#panel .chip i{font-style:normal;color:var(--acc);margin-right:.45em}
+#fx{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse 75% 70% at 50% 46%,rgba(20,24,44,0) 60%,rgba(20,24,44,.16) 100%)}
+#fx::after{content:"";position:absolute;inset:-40%;opacity:.07;mix-blend-mode:multiply;animation:grain .9s steps(6) infinite;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+@keyframes grain{0%{transform:translate(0,0)}17%{transform:translate(-4%,3%)}33%{transform:translate(3%,-5%)}50%{transform:translate(-2%,4%)}67%{transform:translate(5%,2%)}83%{transform:translate(-5%,-2%)}100%{transform:translate(0,0)}}
 .fade{opacity:0;transition:opacity .8s ease,transform .8s ease}
-#panel{position:absolute;left:calc(var(--u)*3.6);top:calc(var(--u)*5.2);width:calc(var(--u)*34);max-height:calc(100vh - var(--u)*20);overflow:hidden;
-  background:rgba(255,253,249,.90);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:calc(var(--u)*.9);padding:calc(var(--u)*1.9) calc(var(--u)*2.1);
+#panel{position:absolute;left:calc(var(--u)*3.6);top:calc(var(--u)*5.2);width:calc(var(--u)*34);transform-origin:0 0;
+  background:rgba(255,253,249,.90);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:calc(var(--u)*.9);padding:calc(var(--u)*2.3) calc(var(--u)*2.6) calc(var(--u)*2.1);
   box-shadow:0 calc(var(--u)*.6) calc(var(--u)*2.6) rgba(20,33,61,.16);opacity:0;transform:translateY(calc(var(--u)*1));transition:opacity .45s ease,transform .45s ease}
 #panel.on{transition-duration:.3s}
 #panel.on{opacity:1;transform:none}
@@ -32,13 +32,13 @@ body.idle{cursor:none}
 #panel .q{font-size:calc(var(--u)*1.2);line-height:1.35;color:var(--navy);border-left:calc(var(--u)*.35) solid var(--blue);padding:calc(var(--u)*.5) calc(var(--u)*.9);background:rgba(47,109,181,.08);margin-bottom:calc(var(--u)*1.1)}
 #panel .q.orange{border-color:var(--orange);background:rgba(200,97,30,.08)}#panel .q.navy{border-color:var(--navy);background:rgba(20,33,61,.06)}
 #panel .q b{display:block;font-size:calc(var(--u)*.95);letter-spacing:.12em;color:#4A5568;margin-bottom:.2em}
-#panel h1{margin:0 0 calc(var(--u)*1.0);font:650 calc(var(--u)*2.55)/1.12 'Archivo',sans-serif;font-stretch:112.5%;letter-spacing:-.01em;text-wrap:balance}
-#panel p{margin:0 0 calc(var(--u)*.75);font-size:calc(var(--u)*1.38);line-height:1.38;color:#2A3550;display:none}
+#panel h1{margin:0 0 calc(var(--u)*1.25);font:650 calc(var(--u)*2.55)/1.12 'Archivo',sans-serif;font-stretch:112.5%;letter-spacing:-.01em;text-wrap:balance}
+#panel p{margin:0 0 calc(var(--u)*.95);font-size:calc(var(--u)*1.38);line-height:1.38;color:#2A3550;display:none}
 #panel p.vis{display:block;animation:pin .7s ease both}
 #panel p b{color:var(--navy)}
 @keyframes pin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-#panel .src{margin-top:calc(var(--u)*.8);font-size:calc(var(--u)*.95);line-height:1.35;color:#5B6478}
-#take{position:absolute;left:calc(var(--u)*3.6);right:calc(var(--u)*3.6);bottom:calc(var(--u)*2.6);background:rgba(255,253,249,.94);border-left:calc(var(--u)*.45) solid var(--orange);
+#panel .src{margin-top:calc(var(--u)*1.2);font-size:calc(var(--u)*.95);line-height:1.35;color:#5B6478}
+#take{position:absolute;left:calc(var(--u)*3.6);right:calc(var(--u)*3.6);max-width:calc(var(--u)*92);margin:0 auto;bottom:calc(var(--u)*2.6);background:rgba(255,253,249,.94);border-left:calc(var(--u)*.45) solid var(--orange);
   border-radius:calc(var(--u)*.4);padding:calc(var(--u)*1.0) calc(var(--u)*1.6);font-size:calc(var(--u)*1.45);line-height:1.36;color:var(--navy);
   box-shadow:0 calc(var(--u)*.4) calc(var(--u)*2) rgba(20,33,61,.14);opacity:0;transform:translateY(calc(var(--u)*1));transition:opacity .45s ease,transform .45s ease}
 #take.on{transition-duration:.3s}
@@ -108,7 +108,7 @@ body.idle{cursor:none}
 <canvas id="stage" tabindex="0" aria-label="Team 1 presentation. Use the arrow keys to move on; press N for speaker notes."></canvas>
 <canvas id="ov" aria-hidden="true"></canvas>
 <canvas id="flat" hidden aria-label="Backup slide"></canvas>
-<div id="fadeov"></div>
+<div id="fx"></div>
 <div id="ui">
   <div id="tags"></div>
   <div id="panel" aria-live="polite"></div>
@@ -132,7 +132,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 </script>
 <script>
 const PAGES={"1": {"page": 1, "en": "Good afternoon. We are Team 1. Our project asks a practical question: online card spending in Taiwan has grown enormously, so does credit card fraud grow with it, and can e-commerce data help a bank forecast how many fraud cases it will have to handle next month?", "zh": "大家好，我們是第一組。我們的題目是一個實務問題：台灣的網路刷卡大幅成長，信用卡盜刷會不會跟著增加？電商資料能不能幫銀行預測下個月要處理多少盜刷案件？", "plain": "題目是：網路購物的資料，能不能幫忙預測信用卡盜刷？"}, "2": {"page": 2, "en": "Before the details, three numbers. E-commerce grew 22 times since 2014, but fraud only doubled. When we add e-commerce data to the forecast, the test-year error gets 17 percent worse in the regression model, while in SARIMA, our chosen model, it barely changes. And we forecast about 490 thousand fraud cases over the next twelve months. Takeaway: Fraud workload does not follow e-commerce growth, so plan on fraud’s own trend and season.", "zh": "先看三個數字。電商交易從 2014 年成長了 22 倍，盜刷只增加一倍。把電商資料加進預測後，迴歸模型在測試期的誤差反而增加 17%，我們選用的 SARIMA 則只差 1%。我們預測未來 12 個月約有 490 千件盜刷。 結論：盜刷工作量不會跟著電商成長，人力要依盜刷本身的趨勢和季節性規劃。", "plain": "22 倍對 2 倍：網購成長了 22 倍，盜刷只多了 1 倍。 +17%：把網購資料加進迴歸模型，測試期誤差反而增加 17%；我們選用的 SARIMA 只差 1%。 49 萬件：預估明年的盜刷件數。"}, "3": {"page": 3, "en": "Part one: the business problem.", "zh": "第一部分：商業問題。", "plain": ""}, "4": {"page": 4, "en": "Imagine the head of a fraud-monitoring team. Every year they decide how many reviewers to hire and which months need overtime. Too few people and cases pile up; too many and money is wasted. A natural assumption is that fraud grows with e-commerce, so staff should grow too. Our project tests that assumption and builds a forecast the manager can use. Takeaway: The manager needs a monthly fraud-case forecast, and evidence on whether EC growth should drive staffing.", "zh": "想像你是銀行盜刷監控團隊的主管。每年要決定請多少審查人員、哪幾個月要加班。人太少，案件會積壓；人太多，又浪費成本。直覺上會認為盜刷跟著電商一起成長，所以人力也要一起增加。我們的研究就是要檢驗這個假設，並做出主管可以用的預測。 結論：主管需要每月的盜刷件數預測，也需要證據判斷人力是否該跟著電商成長。", "plain": "直覺會覺得「網購越來越多，盜刷一定也越來越多，人要一直加」。我們就是要檢驗這個直覺對不對。"}, "5": {"page": 5, "en": "RQ1 is about explanation: is EC activity related to fraud once we control for trend and seasonality? We use growth rates because both series trend upward, and two trending series always look correlated. RQ2 is about prediction: does adding EC data make our forecasts more accurate on data the model has not seen? Either answer is useful to the manager. Takeaway: either answer to RQ2 is useful to the manager.", "zh": "RQ1 是解釋：控制趨勢和季節性之後，電商活動跟盜刷還有沒有關係？我們用成長率分析，因為兩條序列都在往上走，直接比較一定會看起來相關。RQ2 是預測：加入電商資料後，模型對沒看過的資料預測得更準嗎？不管答案是什麼，對主管都有用。 結論：RQ2 不論答案是什麼，對主管都有用。", "plain": "不管 RQ2 答案是有還是沒有，對主管都有用。"}, "6": {"page": 6, "en": "Part two: the prediction contract and the data.", "zh": "第二部分：預測規格與資料。", "plain": ""}, "7": {"page": 7, "en": "This is the contract that keeps the project honest. We forecast fraud counts, not amounts, because counts match the reviewers’ workload. We forecast at the end of a month, using only data that has already been published, so there is no look-ahead bias. We use a publication lag of one month in the main results, and Backup B2 shows that a lag of zero or two months gives the same answer. Takeaway: Every forecast uses only data published before the forecast date, so our accuracy is what a bank would get in practice.", "zh": "這份預測規格確保研究的嚴謹。我們預測的是盜刷件數，不是金額，因為件數才對應審查人員的工作量。預測時點是每月月底，只能用已經公布的資料，所以不會偷看未來。主要結果假設公布延遲 k = 1，備用頁 B2 顯示 k = 0 或 2 結論都一樣。 結論：每次預測只用預測當下已公布的資料，所以準確度就是銀行實際使用時會得到的水準。", "plain": "這頁是比賽規則：每次預測只能用當時已經公布的資料，不能偷看未來。就像考試不能先看答案，這樣算出來的準確度才是真的。"}, "8": {"page": 8, "en": "We use two public monthly series from the National Credit Card Center, 152 months in total. The target is the fraud count. EC transaction count is our main predictor; EC amount is an alternative. Past fraud, calendar month and a time trend are the other inputs. Takeaway: 152 months support seasonal models, two validation years and a one-year out-of-sample test.", "zh": "我們用聯合信用卡處理中心的兩組公開月資料，共 152 個月。預測目標是盜刷件數；主要預測變數是電商交易筆數，金額作為替代變數。另外還有過去的盜刷量、月份和時間趨勢。 結論：152 個月的資料足夠建立季節性模型，並做兩年驗證、一年測試的樣本外檢驗。", "plain": "資料來自聯合信用卡處理中心（NCCC），2014 到 2026 年共 152 個月，每月有網購筆數、網購金額、盜刷件數和盜刷金額。"}, "9": {"page": 9, "en": "Two data issues. First, three months have EC amounts roughly twice the normal level per transaction, which may reflect mid-year sales events rather than errors; either way we do not rely on EC amount. Second, the two series do not cover exactly the same categories, which answers the professor’s question about the card population. We therefore treat EC as an outside predictor rather than dividing one by the other. Takeaway: We forecast case counts, not amounts, and use EC only as an outside predictor.", "zh": "有兩個資料問題。第一，有三個月的電商金額換算成每筆平均金額，大約是平常的兩倍，都落在 6、7 月的年中購物節，不一定是資料錯誤；不管是哪一種，我們都不依賴電商金額。第二，兩組資料的涵蓋範圍不完全相同，這也回應了老師關於卡片母體的問題。所以我們把電商當作外部預測變數，不拿兩者相除。 結論：我們預測件數而非金額，電商只當作外部預測變數。", "plain": "有三個月（2024/06、2025/07、2026/06）的網購金額怪怪的，大約是平常的兩倍，都落在 6、7 月年中購物節，不一定是打錯；不管是哪一種，我們都改用「筆數」，不受影響。 網購資料不含郵購和電話訂購，盜刷資料卻有包含，兩者範圍不一樣，所以不拿它們相除。"}, "10": {"page": 10, "en": "This chart is the heart of our first finding. The blue line is EC transactions, indexed to 2014. It rose about 22 times. The orange line is fraud cases: it only doubled, and it has been falling since 2024. The two series look correlated in levels, 0.60, but that is mostly because both trend upward. When we compare growth rates, the correlation drops to 0.18. This is exactly why the professor asked for time-series methods. Takeaway: Levels look related only because both trend up; in growth rates the link is weak (correlation 0.18), so we test the link in growth rates and forecast with differenced models.", "zh": "這張圖是我們的第一個發現。藍線是電商交易筆數，以 2014 年為 100，成長了大約 22 倍。橘線是盜刷件數，只增加約一倍，而且 2024 年後開始下降。兩條線用原始水準算相關係數是 0.60，但主要是因為兩者都有上升趨勢；改用成長率比較，相關係數只剩 0.18。這正是老師要我們用時間序列方法的原因。 結論：兩條線看起來相關只是因為都在上升；改看成長率，相關性只有 0.18，所以我們用成長率檢驗關係，並用差分模型做預測。", "plain": "兩條線都往上走，看起來會「相關」，但這是假象。就像冰淇淋銷量和溺水人數都在夏天變多，兩者其實沒有因果關係。改看成長率，相關性只剩 0.18。"}, "11": {"page": 11, "en": "Here is the same story as a ratio: fraud cases per ten thousand EC transactions. It was stable around 40 to 47 until 2018, then dropped sharply between 2019 and 2021 and is now about 4. Possible reasons include wider use of 3-D Secure verification and many small, low-risk orders during COVID, but we cannot prove causes with this data. The ratio is approximate, because fraud includes mail and phone orders while EC transactions do not. For modeling, this means there is a structural break, so we test robustness to it. Takeaway: The ratio broke in 2019–21 and cannot be extrapolated; we add a 2019 break indicator and a check excluding 2020–21 (Backup B1).", "zh": "同樣的現象換成比率來看：每一萬筆電商交易的盜刷件數。2018 年以前穩定在 40 到 47 件，2019 到 2021 年大幅下降，現在約 4 件。可能原因包括 3D 驗證普及、疫情期間大量低風險小額訂單，但這份資料無法證明因果。另外這是近似比率，因為盜刷包含郵購和電話訂購，電商交易不含。對建模來說，這代表有結構性改變，所以我們會做穩健性檢定。 結論：這個比率在 2019–21 年出現斷點，不能直接外推；我們加入 2019 年斷點虛擬變數，並做排除 2020–21 年的穩健性檢查。", "plain": "這代表過去的規律中途變了，不能直接拿過去的比例往後推。"}, "12": {"page": 12, "en": "Fraud counts have a clear seasonal pattern. February is about 19 percent below trend, probably because it is short and includes Lunar New Year. August is the busiest month, about 10 percent above trend, with March, May, July and December also above average. This feeds directly into the monitoring calendar, and it is why seasonal models such as SARIMA fit this problem. Takeaway: On average, August is busiest and March, May, July and December run 6–7% above trend: add capacity then, and schedule leave and training in February.", "zh": "盜刷件數有明顯的季節性。2 月比趨勢低約 19%，可能是天數較少又遇到農曆年。8 月最高，約高出 10%，3、5、7、12 月也高於平均。這可以直接做成監控日曆，也說明 SARIMA 這類季節性模型很適合這個問題。 結論：平均而言，8 月最忙，3、5、7、12 月也高出約 6–7%，這些月份要增加人力；2 月適合安排休假和訓練。", "plain": "盜刷有固定的淡旺季：2 月最少（天數少、過年），8 月最多（約 +10%），3、5、7、12 月也高約 6–7%。主管可以照這個排班。"}, "13": {"page": 13, "en": "This chart supports our choice of target. The average reported amount per fraud case tripled from about 1,900 dollars in 2014 to a peak of about 5,400 in 2023, then fell back to about 3,600. Count and amount move together, but amount per case follows its own path. Reviewers handle cases, not dollars, so we forecast counts. Takeaway: Amount per case moves on its own path, so fraud amount is not a stand-in for workload; case count stays the target.", "zh": "這張圖支持我們選擇的預測目標。每件盜刷的平均通報金額從 2014 年約 1,900 元，增加到 2023 年高峰約 5,400 元，之後回落到約 3,600 元。件數和金額雖然一起變動，但單件金額有自己的走勢。審查人員處理的是件數而不是金額，所以我們預測件數。結論：單件金額有自己的走勢，金額不能代表工作量，所以預測目標維持用件數。", "plain": "審查人員處理的是「案件」不是「金額」，所以我們預測件數。"}, "14": {"page": 14, "en": "Part three: models and evaluation.", "zh": "第三部分：模型與評估方式。", "plain": ""}, "15": {"page": 15, "en": "We compare models in pairs. M2 versus M1, and M4 versus M3, are the same model with and without EC data, on the same forecast dates. If the EC version is not more accurate, EC has no incremental value. Random Forest is only a benchmark because tree models cannot extrapolate beyond the values they were trained on. Takeaway: Each pair differs only by the EC variable, so the gap between them is the value of EC data.", "zh": "我們成對比較模型。M2 對 M1、M4 對 M3，都是同一個模型「有沒有加電商資料」，在相同的預測日期上比較。如果加了電商的版本沒有更準，就代表電商沒有增量價值。Random Forest 只當對照組，因為樹模型無法預測超出訓練資料範圍的值。 結論：每組模型只差在有沒有電商變數，兩者的差距就是電商資料的價值。", "plain": "重點是「成對比較」：同一個模型，一個有加網購資料、一個沒加。兩者的差距，就是網購資料的價值。"}, "16": {"page": 16, "en": "We split time in order, never randomly. The first nine and a half years train the models. In the two validation years we run rolling forecasts to choose settings. Then we lock everything and test once on the last twelve months, which the models have never seen. MAE is the primary metric. We report errors against both naive benchmarks and run standard diagnostic and robustness checks. Takeaway: Model choices were locked before the test year, so the test is an honest check.", "zh": "我們依時間順序切資料，不隨機切。前九年半用來訓練；接下來兩年的驗證期用滾動預測來挑選設定；最後鎖定所有設定，只在最後 12 個月做一次測試，這段資料模型從沒看過。主要指標是 MAE，誤差會和兩種 naive 基準比較，並做標準的診斷與穩健性檢定。 結論：模型設定在測試期之前就鎖定，所以測試結果是公正的檢驗。", "plain": "資料切三段：前面的用來學習，中間兩年用來挑模型，最後一年當期末考。挑好之後才考試，而且只考一次，避免作弊。"}, "17": {"page": 17, "en": "Part four: results.", "zh": "第四部分：研究結果。", "plain": ""}, "18": {"page": 18, "en": "RQ1 asks whether EC activity is associated with fraud once trends are removed. Month to month, yes: when EC transactions jump 10 percent in a month, fraud is about 7 percent higher that same month, and the effect is significant. But year over year, the association disappears once we include fraud’s own momentum. Because the model already removes the fixed monthly pattern, this shared movement comes from other short-term factors, such as the number of trading days or the moving Lunar New Year. It also uses same-month EC, which is not known when we forecast. Year over year, we find no evidence that EC growth drives fraud growth. Takeaway: EC and fraud rise and fall together month to month, but we find no evidence that faster EC growth brings faster fraud growth.", "zh": "RQ1 問的是去除趨勢之後，電商和盜刷有沒有關聯。以月變化來看有：某個月電商交易多 10%，同月盜刷大約多 7%，而且顯著。但以年成長率來看，只要放入盜刷本身的慣性，關聯就不見了。模型已經扣掉固定的月份效果，所以這個同步變動來自其他短期因素，例如天數、農曆年移動；而且用的是同月的電商數字，預測當下還拿不到。以年成長率來看，沒有證據顯示電商成長帶動盜刷成長。 結論：電商和盜刷每月會一起起伏，但沒有證據顯示電商成長帶動盜刷成長。", "plain": "以一年為單位：網購成長得快，盜刷不會跟著成長得快。 所以沒有證據顯示網購成長會帶動盜刷成長。"}, "19": {"page": 19, "en": "This table is our main accuracy result. Validation is 2023 to 2025, and the test year is the last twelve months, which the models never saw. Over all 36 months, SARIMA and SARIMAX have the lowest average error, about 8,100 to 8,200 cases. In the test year alone, the simple last-value benchmark did slightly better, because fraud fell steadily and simply repeating last month worked well; a Diebold–Mariano test shows that difference is not significant. The trend regressions broke down in the test year because they keep extrapolating an upward trend. Takeaway: SARIMA and SARIMAX are the most accurate over all 36 months. In the falling test year the last-value benchmark was close (difference not significant, p = 0.65); trend regressions and Random Forest broke down.", "zh": "這張表是主要的準確度結果。驗證期是 2023 到 2025 年，測試期是模型從沒看過的最後 12 個月。綜合 36 個月，SARIMA 和 SARIMAX 的平均誤差最低，約 8,100 到 8,200 件。單看測試期，「沿用上個月」略好一點，因為盜刷穩定下降，直接重複上個月就很準；Diebold–Mariano 檢定顯示這個差異並不顯著。趨勢迴歸在測試期失準，因為它會持續往上外推。結論：SARIMA 和 SARIMAX 在全部 36 個月的誤差最低。在盜刷下降的測試期，「沿用上個月」的基準也很接近（差異不顯著，p = 0.65）；趨勢迴歸和 Random Forest 則失準。", "plain": "有一點要誠實講：最後一年「照抄上個月」也很準，因為那年盜刷穩定下降，但兩者的差距在統計上不顯著。"}, "20": {"page": 20, "en": "RQ2 is the key business question. We compare each model with and without EC data. In the regression, EC looked helpful in validation, 13 percent lower error, but in the test year it made the error 17 percent worse, so the gain does not hold. In SARIMA, adding EC changes the error by about 1 percent in both periods, which is negligible. So the answer to RQ2 is no: we find no evidence that EC data reliably improves forecasts, and fraud staffing should not be scaled to e-commerce growth. Takeaway: Diebold–Mariano tests agree: the SARIMA difference is not significant (p = 0.33), and the regression with EC is significantly worse in the test year.", "zh": "RQ2 是最關鍵的商業問題。我們把每個模型「加電商」和「不加電商」的版本互相比較。迴歸模型在驗證期加入電商後誤差降低 13%，但在測試期反而變差 17%，這個改善撐不住。SARIMA 加入電商後，兩段期間的誤差都只差 1% 左右，可以忽略。所以 RQ2 的答案是否定的：電商資料無法穩定改善預測，盜刷人力不應該跟著電商成長去擴編。 結論：Diebold–Mariano 檢定結果一致：SARIMA 加入電商的差異不顯著（p = 0.33），而迴歸加入電商後在測試期顯著變差。", "plain": "統計檢定：SARIMA 加不加網購沒有顯著差異（p = 0.33），找不到網購資料有幫助的證據。"}, "21": {"page": 21, "en": "The diagnostics mostly point the same way. The ADF test says the log fraud series needs differencing. The regression residuals still have strong autocorrelation, which means the regression misses the momentum in fraud, while SARIMA captures most of it, though its residual test is still significant at 5 percent. Collinearity is not a problem. And in the robustness checks, adding a 2019 break or dropping the COVID years does not change the conclusion: EC still adds nothing. Takeaway: Differencing is needed, and SARIMA captures the momentum the regressions miss. A simpler (0,1,1) model leaves no significant autocorrelation (p = 0.09) with similar fit.", "zh": "診斷結果指向同一個方向。ADF 檢定顯示 log 盜刷序列需要差分。迴歸的殘差仍有很強的自我相關，代表迴歸沒抓到盜刷的慣性；SARIMA 抓到了大部分，但殘差檢定在 5% 下仍顯著（p = 0.02）。共線性沒有問題。穩健性檢定中，加入 2019 年斷點或排除疫情年份，結論都不變：電商依然沒有幫助。 結論：序列需要差分，SARIMA 抓到了迴歸沒抓到的慣性。更簡單的 (0,1,1) 模型殘差已無顯著自我相關（p = 0.09），配適度也差不多。", "plain": "加入斷點、拿掉疫情年份重跑，結論都不變。"}, "22": {"page": 22, "en": "We ran three extra checks. First, the publication lag: whether NCCC publishes after zero, one or two months, the result is the same. Second, Diebold–Mariano tests tell us whether accuracy differences are real or noise: SARIMA with and without EC are statistically the same, and SARIMA is significantly better than the seasonal benchmark over the full period. Third, the forecast ranges: a band set on validation data contained 10 of the 12 test months, which is consistent with the stated 80 percent, although twelve months is a small sample. Takeaway: The conclusions survive every check: EC adds no reliable value, and the SARIMA forecast ranges are consistent with the test year and can guide staffing scenarios.", "zh": "我們另外做了三項檢查。第一，公布延遲：不論 NCCC 延遲 0、1 或 2 個月公布，結果都一樣。第二，Diebold–Mariano 檢定判斷準確度的差異是真的還是隨機誤差：SARIMA 加不加電商在統計上沒有差別，而綜合全期，SARIMA 顯著優於季節性基準。第三，預測區間：用驗證期資料設定的 80% 區間，涵蓋了測試期 12 個月中的 10 個月，跟 80% 的設定一致，不過 12 個月的樣本偏小。結論：所有檢查下結論都不變：電商沒有穩定的預測價值，而 SARIMA 的預測區間與測試期表現一致，可作為人力情境規劃的參考。", "plain": "預測區間：說「80% 機率落在這個範圍」，實際上 12 個月中有 10 個月落在範圍裡，跟設定一致，但樣本只有 12 個月。"}, "23": {"page": 23, "en": "This is the extension: a 12-month forecast from September 2026 to August 2027. We expect about 490 thousand cases, about 7 percent fewer than the last twelve months. The shaded band is the range that contained 80 percent of outcomes in our backtests. Accuracy falls with distance: about 15 percent error one month ahead and about 23 percent a year ahead, so the plan should be refreshed every month. Takeaway: Expect a quieter year with peaks in December and summer; refresh monthly, because error grows from 15% one month ahead to 23% a year ahead.", "zh": "這是延伸分析：2026 年 9 月到 2027 年 8 月的 12 個月預測。預計約 490 千件，比過去 12 個月少約 7%。陰影是 80% 區間，也就是回測中 80% 的實際值落在這個範圍內。預測越遠越不準：下個月誤差約 15%，一年後約 23%，所以計畫應該每月更新。 結論：明年預計比較平靜，高峰在 12 月和夏季；預測誤差從下個月的 15% 增加到一年後的 23%，所以要每月更新。", "plain": "越遠越不準：下個月誤差約 15%，一年後約 23%，所以要每個月更新一次。"}, "24": {"page": 24, "en": "Part five: business use, limits and next steps.", "zh": "第五部分：商業應用、限制與下一步。", "plain": ""}, "25": {"page": 25, "en": "How does the manager use this? First, a risk calendar from the forecast. Second, staffing scenarios: base capacity on the forecast and surge capacity on the upper bound. Third, an early-warning rule: two months in a row above the upper bound suggest something new is happening. A single month above it happens about once a year by chance. The main message: plan from fraud’s own pattern, not from e-commerce growth. Each bank converts national cases into reviewers using its market share and its own handling time per case.", "zh": "主管怎麼用這些結果？第一，根據預測做風險日曆。第二，人力情境：基本人力看預測值，加班或外包看 80% 上界。第三，預警規則：連續兩個月超過上界，才代表可能出現新的詐騙手法；單一個月超過，每年本來就約有一次。最重要的訊息是：依照盜刷本身的趨勢和季節規劃人力，不要看電商成長。各銀行要用自己的市占率和每件處理時間，把全國件數換算成人力。", "plain": "預警：連續兩個月超過上界，才代表可能出現新的詐騙手法；單一個月超過，每年本來就約有一次。"}, "26": {"page": 26, "en": "We are clear about limits. These are national totals, so a single bank would scale them using its market share and its own productivity. The fraud category includes mail and phone orders. Reported amounts are not final losses. And everything we show is association and prediction, not causation. Takeaway: Use the forecast as a national planning signal; each bank must localize it.", "zh": "我們清楚說明限制。這是全國總數，單一銀行要用自己的市占率和人力效率換算。盜刷類別包含郵購和電話訂購。通報金額不等於最終損失。我們呈現的都是關聯和預測，不是因果。 結論：預測可作為全國層級的規劃訊號，各銀行需要再換算成自己的情況。", "plain": "這是全台灣的數字，單一銀行要自己換算。 只能看出關聯，不能證明因果。"}, "27": {"page": 27, "en": "Our next steps: verify the publication lag and the three suspicious months, rerun the same design with statsmodels in Colab, add RMSE to the accuracy table, and write up the final report. Takeaway: the main open item is data verification, not modeling.", "zh": "下一步：確認公布延遲和三個可疑月份、在 Colab 用 statsmodels 重跑同樣的設計、在準確度表補上 RMSE，然後完成期末報告。 結論：接下來主要是確認資料，模型的結論不太會改變。", "plain": "接下來要確認資料、在 Colab 用正式工具重跑、在準確度表補上 RMSE，然後完成期末報告。"}, "28": {"page": 28, "en": "Thank you. To sum up in one line: plan fraud monitoring on fraud’s own momentum and seasonality, not on e-commerce growth. We are happy to take questions.", "zh": "謝謝大家。一句話總結：依照盜刷本身的慣性和季節性規劃監控資源，不要看電商成長。歡迎提問。", "plain": "一句話總結：盜刷人力要看盜刷本身的趨勢和季節，不要看網購成長。"}, "29": {"page": 29, "en": "Backup slide in case we are asked how we handled the feedback. Each of the four comments maps to a specific change in the design.", "zh": "備用頁，如果被問到我們怎麼回應老師的意見。四個批註各自對應到研究設計中的具體修改。", "plain": "被問到「你們怎麼回應老師的意見」時翻這頁，四個批註各自對應到我們的修改。"}};
-Object.assign(PAGES,{"4": {"page": 4, "en": "Imagine the head of a fraud-monitoring team. Every year they decide how many reviewers to hire and which months need overtime. A natural assumption is that fraud grows with e-commerce, so staff should grow too. [click] We test that with two questions. RQ1 is explanation: once trend and season are removed, are EC activity and fraud still related? RQ2 is prediction: does adding EC data make forecasts more accurate on months the model has not seen? As an extension, we forecast the next twelve months. Either answer to RQ2 is useful: if EC adds nothing, staffing need not scale with e-commerce.", "zh": "想像你是銀行盜刷監控團隊的主管，每年要決定請多少審查人員、哪幾個月要加班。直覺會認為盜刷跟著電商一起成長，所以人力也要一起加。【按一下】我們用兩個問題檢驗。RQ1 是解釋：扣掉趨勢和季節之後，電商和盜刷還有沒有關係？RQ2 是預測：加入電商資料，對模型沒看過的月份會不會預測得更準？延伸問題是預測未來 12 個月。RQ2 不論答案是什麼都有用：如果電商沒幫助，人力就不必跟著電商擴編。", "plain": "先講主管的難題，再丟出兩個問題：網購和盜刷有沒有關係？網購資料能不能讓預測變準？"}, "8": {"page": 8, "en": "Our data are two public monthly series from the National Credit Card Center, 152 months from 2014 to August 2026. We forecast fraud case counts, not amounts, because counts match the reviewers’ workload. EC transaction count is the main outside predictor. The rule is simple: at each month end we use only data that has already been published, with a one-month publication lag; Backup B2 shows a lag of zero or two months gives the same answer. Two caveats: fraud includes mail and phone orders while EC does not, so we never divide one by the other; and three EC amounts look unusual, so we use counts.", "zh": "資料是聯合信用卡處理中心的兩組公開月資料，2014 年到 2026 年 8 月共 152 個月。我們預測盜刷件數而不是金額，因為件數才對應審查人員的工作量；電商交易筆數是主要的外部預測變數。規則很簡單：每個月底只用當時已經公布的資料，主要結果假設公布延遲一個月，備用頁 B2 顯示延遲 0 或 2 個月結論都一樣。兩個注意事項：盜刷包含郵購和電話訂購，電商不含，所以不拿兩者相除；有三個月的電商金額不太正常，所以我們用筆數。", "plain": "資料、預測規則（不能偷看未來）、兩個資料問題，一頁講完。"}, "10": {"page": 10, "en": "This is our first finding. E-commerce transactions, indexed to 2014, rose to about 22 times. Fraud cases only about doubled, and have been falling since 2024. In levels the two look correlated, 0.60, but mostly because both trend upward. In growth rates the correlation drops to 0.18. That is why we test the link in growth rates and forecast with time-series models that remove the trend.", "zh": "這是第一個發現。電商交易以 2014 年為基準，成長到大約 22 倍；盜刷只增加約一倍，而且 2024 年後在下降。用原始水準看，相關係數是 0.60，但主要是因為兩者都在上升。改看成長率，相關只剩 0.18。所以我們用成長率檢驗關係，並用會扣掉趨勢的時間序列模型來預測。", "plain": "兩條線都往上走所以看起來相關，改看成長率就只剩 0.18。"}, "16": {"page": 16, "en": "Our method has two parts. First, we compare models in pairs: M1 versus M2 is the regression without and with EC, and M3 versus M4 is SARIMA without and with EC, on the same forecast dates. The gap within each pair is the value of EC data. Two naive benchmarks, repeating last month and repeating last year, keep us honest. Second, we split time in order: about nine years to train, two validation years to choose the EC lag, then we lock everything and test once on the last twelve months. MAE is the primary metric. Robustness checks with a 2019 break and without 2020–21 are in Backup B1.", "zh": "方法分兩部分。第一，成對比較：M1 對 M2 是迴歸「不加／加」電商，M3 對 M4 是 SARIMA「不加／加」電商，在相同預測日期上比較，每一對的差距就是電商資料的價值。另外有兩個簡單基準：照抄上個月、照抄去年同月。第二，依時間順序切資料：大約九年訓練，兩年驗證用來挑電商的落後期，然後鎖定設定，只在最後 12 個月測試一次。主要指標是 MAE。2019 斷點和排除 2020–21 的穩健性檢查放在備用頁 B1。", "plain": "成對比較「有加網購 vs 沒加」，最後一年當期末考，只考一次。"}, "18": {"page": 18, "en": "RQ1. Month to month, yes: when EC transactions rise 10 percent, fraud is about 7 percent higher that same month, and the effect is significant. But year over year, once we include fraud’s own momentum, the link disappears. The monthly link likely reflects short-term calendar factors, such as trading days or the moving Lunar New Year. And it uses same-month EC, which is not known when we forecast. So moving together in the same month does not mean EC can help predict fraud. That is exactly what RQ2 tests.", "zh": "RQ1。以月變化來看有關係：電商交易多 10%，同月盜刷大約多 7%，而且顯著。但以年成長率來看，放入盜刷本身的慣性後，關係就不見了。每月的同步變動比較可能來自短期的日曆因素，例如天數、農曆年移動；而且它用的是同月的電商數字，預測當下還拿不到。所以同一個月一起變動，不代表電商能幫忙預測盜刷，這正是 RQ2 要檢驗的。", "plain": "同一個月會一起動，但一年一年看，網購成長快不代表盜刷成長快。"}, "19": {"page": 19, "en": "Here is accuracy across all 36 months: 24 validation months and 12 test months. SARIMA and SARIMAX have the lowest error, about 8,100 to 8,200 cases a month. To be honest, in the test year alone, simply repeating last month did slightly better, because fraud fell steadily; that difference is not significant, p equals 0.65. The trend regressions and Random Forest broke down because they kept extrapolating upward.", "zh": "這是 36 個月的準確度：24 個驗證月加 12 個測試月。SARIMA 和 SARIMAX 誤差最低，每月約差 8,100 到 8,200 件。誠實說，單看測試年，「照抄上個月」略好一點，因為那年盜刷穩定下降；但差距不顯著，p = 0.65。趨勢迴歸和 Random Forest 失準，因為它們一直往上外推。", "plain": "SARIMA 綜合最準；最後一年照抄上個月也很準，但差距不顯著。"}, "20": {"page": 20, "en": "Now RQ2, the key business question. In the regression, adding EC cut validation error by 13 percent, but in the test year it made error 17 percent worse, so the gain did not hold on unseen data. In SARIMA, adding EC changes error by only about 1 percent in both periods. Diebold–Mariano tests agree: the SARIMA difference is not significant, p equals 0.33, and the regression with EC is significantly worse in the test year. So the answer to RQ2 is no: we find no evidence that EC data reliably improves the forecast.", "zh": "接著是最關鍵的 RQ2。迴歸加入電商後，驗證期誤差降低 13%，但測試期反而變差 17%，這個改善撐不住。SARIMA 加入電商，兩段期間都只差 1% 左右。Diebold–Mariano 檢定結果一致：SARIMA 的差異不顯著（p = 0.33），迴歸加電商在測試期顯著變差。所以 RQ2 的答案是否定的：找不到電商資料能穩定改善預測的證據。", "plain": "加了網購資料，迴歸期末考反而變差 17%，SARIMA 只差 1%：網購資料沒幫助。"}, "23": {"page": 23, "en": "So we forecast with fraud’s own history. From September 2026 to August 2027 we expect about 490 thousand cases, about 7 percent fewer than the last twelve months, with peaks in December and summer and the quietest month in February. The shaded band is the 80 percent range from our backtests. Error grows with distance, about 15 percent one month ahead and 23 percent a year ahead, so the plan should be refreshed every month.", "zh": "所以我們只用盜刷本身的歷史來預測。2026 年 9 月到 2027 年 8 月，預計約 49 萬件，比過去 12 個月少約 7%，高峰在 12 月和夏天，最低是 2 月。陰影是回測得到的 80% 區間。越遠越不準：下個月誤差約 15%，一年後約 23%，所以要每個月更新。", "plain": "明年約 49 萬件、少 7%，12 月和夏天最忙，要每月更新。"}, "25": {"page": 25, "en": "How does a manager use this? First, a risk calendar: add capacity for December and summer, and schedule leave and training in February. Second, staffing scenarios: base capacity on the forecast, about 45 thousand cases nationally in December, and surge capacity on the upper bound, about 59 thousand. Third, early warning: one month above the upper bound, check the cause; two months in a row, escalate, because it may be a new fraud pattern. Each bank converts national cases into reviewers with its own market share and handling time.", "zh": "主管怎麼用？第一，風險日曆：12 月和夏天加人，2 月安排休假和訓練。第二，人力情境：基本人力看預測值，12 月全國約 4.5 萬件；加班或外包上限看 80% 上界，約 5.9 萬件。第三，預警：單一個月超過上界先查原因，連續兩個月超過就升級處理，可能是新的詐騙手法。各銀行再用自己的市占率和每件處理時間，把全國件數換算成人力。", "plain": "旺季加人、淡季排休；平常看預測值、尖峰看上界；連兩個月超標才升級。"}});
+{const N={"1": {"en": "Good afternoon, we are Team 1. Online card spending in Taiwan has exploded. Does credit card fraud grow with it, and can e-commerce data help a bank forecast next month’s fraud cases?", "zh": "大家午安，我們是第一組。台灣的網購刷卡大幅成長，盜刷會不會跟著增加？電商資料能不能幫銀行預測下個月要處理多少盜刷案件？"}, "2": {"en": "Three numbers first. E-commerce grew 22 times since 2014; fraud only doubled. Adding e-commerce data made the regression’s test error 17 percent worse, and barely moved SARIMA. And we forecast about 490 thousand cases next year. So: plan on fraud’s own trend and season.", "zh": "先看三個數字。電商從 2014 年成長 22 倍，盜刷只增加一倍。加入電商資料後，迴歸的測試誤差反而變差 17%，SARIMA 幾乎沒變。我們預測未來 12 個月約 49 萬件。結論：依盜刷本身的趨勢和季節性來規劃。"}, "4": {"en": "Picture the head of a fraud-monitoring team. Every year they decide how many reviewers to hire and which months need overtime. The natural assumption: fraud grows with e-commerce, so staff should grow too. We test that assumption.", "zh": "想像你是盜刷監控團隊的主管，每年要決定請多少審查人員、哪幾個月要加班。直覺是盜刷跟著電商成長，所以人力也要一起加。我們就來檢驗這個假設。"}, "5": {"en": "Two questions. RQ1, explanation: once trend and season are removed, are EC activity and fraud still related? RQ2, prediction: does EC data make forecasts more accurate on months the model has not seen? Either answer helps: if EC adds nothing, staffing need not scale with e-commerce.", "zh": "兩個問題。RQ1 是解釋：扣掉趨勢和季節之後，電商和盜刷還有沒有關係？RQ2 是預測：加入電商資料，對沒看過的月份會不會更準？不論答案都有用：如果電商沒幫助，人力就不必跟著電商擴編。"}, "8": {"en": "Two public monthly series from the National Credit Card Center, 152 months to August 2026. We forecast fraud case counts, because counts match reviewer workload. At each month end we use only data already published, with a one-month lag. And since fraud includes mail and phone orders, we never divide one series by the other in the model.", "zh": "資料是聯合信用卡處理中心的兩組公開月資料，到 2026 年 8 月共 152 個月。我們預測盜刷件數，因為件數對應審查工作量。每個月底只用當時已公布的資料，假設延遲一個月。盜刷包含郵購和電話訂購，所以模型裡不拿兩者相除。"}, "10": {"en": "First finding. EC transactions rose about 22 times; fraud only doubled, and has fallen since 2024. In levels they correlate at 0.60, mostly because both trend up. In growth rates, only 0.18. So we test the link in growth rates.", "zh": "第一個發現。電商交易成長約 22 倍，盜刷只增加一倍，而且 2024 年後在下降。原始水準相關 0.60，主要因為兩者都往上；改看成長率只剩 0.18。所以我們用成長率來檢驗。"}, "11": {"en": "As a ratio: fraud per ten thousand EC transactions held at 40 to 47 until 2018, collapsed in 2019 to 2021, and is now about 4. 3-D Secure and small pandemic orders may explain it, but we cannot prove causes. It is a structural break, so we add a 2019 break and test without 2020–21.", "zh": "換成比率看：每一萬筆電商交易的盜刷件數，2018 年前穩定在 40 到 47，2019 到 2021 年大幅下降，現在約 4。可能和 3D 驗證、疫情小額訂單有關，但無法證明因果。這是結構性斷點，所以加入 2019 斷點，並做排除 2020–21 的檢查。"}, "12": {"en": "Fraud is seasonal. February runs about 19 percent below trend, short and with Lunar New Year. August is busiest, about 10 percent above, with March, May, July and December also high. That calendar feeds the staffing plan, and it is why seasonal models fit.", "zh": "盜刷有明顯季節性。2 月比趨勢低約 19%，天數少又遇到農曆年。8 月最忙，約高 10%，3、5、7、12 月也偏高。這直接變成排班日曆，也是季節性模型適合的原因。"}, "15": {"en": "We compare models in pairs: M1 versus M2 is the regression without and with EC; M3 versus M4 is SARIMA without and with EC, on the same forecast dates. The gap within each pair is the value of EC data. Random Forest and two naive benchmarks keep us honest.", "zh": "成對比較模型：M1 對 M2 是迴歸「不加／加」電商，M3 對 M4 是 SARIMA「不加／加」電商，在相同預測日期上比。每一對的差距就是電商資料的價值。Random Forest 和兩個簡單基準用來對照。"}, "16": {"en": "We split time in order, never randomly: about nine years to train, two validation years to choose the EC lag, then everything is locked and the last twelve months are tested once. MAE is the main metric.", "zh": "依時間順序切資料，不隨機：大約九年訓練，兩年驗證用來挑電商落後期，然後全部鎖定，只在最後 12 個月測試一次。主要指標是 MAE。"}, "18": {"en": "RQ1. Month to month, yes: 10 percent more EC transactions, about 7 percent more fraud that same month. But year over year, once fraud’s own momentum is included, the link disappears. And same-month EC is not known when we forecast, so this does not answer prediction. That is RQ2.", "zh": "RQ1。以月變化看有關係：電商多 10%，同月盜刷約多 7%。但以年成長率看，放入盜刷本身的慣性後，關係就消失了。而且同月電商數字在預測當下還拿不到，所以這不代表能預測，這就是 RQ2 要測的。"}, "19": {"en": "Accuracy over 36 months, 24 validation and 12 test. SARIMA and SARIMAX are best, about 8,100 cases a month of error. In the test year alone, repeating last month was slightly better because fraud fell steadily, but not significantly, p equals 0.65. Trend regressions and Random Forest kept extrapolating upward.", "zh": "36 個月的準確度，24 個驗證月加 12 個測試月。SARIMA 和 SARIMAX 最好，每月誤差約 8,100 件。單看測試年，照抄上個月略好，因為那年盜刷穩定下降，但不顯著，p = 0.65。趨勢迴歸和 Random Forest 一直往上外推。"}, "20": {"en": "RQ2, the key question. In the regression, EC cut validation error 13 percent but made test error 17 percent worse: the gain did not hold. In SARIMA, EC changes error by about 1 percent, not significant, p equals 0.33. So no: EC data does not reliably improve the forecast.", "zh": "最關鍵的 RQ2。迴歸加電商，驗證期誤差降 13%，測試期反而差 17%，改善撐不住。SARIMA 加電商只差約 1%，不顯著，p = 0.33。所以答案是否定的：電商資料不能穩定改善預測。"}, "23": {"en": "So we forecast with fraud’s own history: about 490 thousand cases from September 2026 to August 2027, 7 percent fewer than last year, peaking in December and summer, lowest in February. The band is our 80 percent range. Error grows from 15 percent one month ahead to 23 percent a year ahead, so refresh monthly.", "zh": "所以只用盜刷本身的歷史預測：2026 年 9 月到 2027 年 8 月約 49 萬件，比去年少 7%，高峰在 12 月和夏天，2 月最低。陰影是 80% 區間。下個月誤差約 15%，一年後約 23%，所以要每月更新。"}, "25": {"en": "How a manager uses this. A risk calendar: add capacity for December and summer, schedule leave in February. Staffing: base capacity on the forecast, about 45 thousand cases in December; surge capacity on the upper bound, about 59 thousand. Early warning: one month above the bound, check the cause; two in a row, escalate.", "zh": "主管怎麼用。風險日曆：12 月和夏天加人，2 月排休。人力：基本人力看預測值，12 月約 4.5 萬件；尖峰備援看上界，約 5.9 萬件。預警：單月超過上界先查原因，連兩個月就升級處理。"}, "28": {"en": "In one line: plan fraud monitoring on fraud’s own momentum and season, not on e-commerce growth. Thank you, we are happy to take questions.", "zh": "一句話總結：依盜刷本身的慣性和季節性規劃監控，而不是看電商成長。謝謝大家，歡迎提問。"}};for(const k in N)Object.assign(PAGES[k]||(PAGES[k]={}),N[k]);}
 const FLAT=(function(){
 
 // ---------- markers (verbatim checks are done at build time) ----------
@@ -833,29 +833,36 @@ const skyMesh=new THREE.Mesh(new THREE.SphereGeometry(600,64,32),new THREE.Shade
       vec3 cc=mix(uCl,vec3(1.),.35*pow(s,3.));c=mix(c,cc,cl*.85);}
     c=mix(c,uH,exp(-max(d.y,0.)*40.)*.6);
     if(d.y<0.)c=uH;gl_FragColor=vec4(c,1.);}`}));sceneSky.add(skyMesh);
-// three ridge lines at increasing distance; they ride along with the camera like a backdrop
-function ridge(r,h0,amp,seed){const N=360,pos=[],idx=[];for(let i=0;i<=N;i++){const a=i/N*Math.PI*2;
-    const y=h0+amp*(.55*Math.sin(a*3+seed)+.3*Math.sin(a*7.3+seed*2)+.18*Math.sin(a*17.1+seed*3)+.08*Math.sin(a*41+seed));
-    pos.push(Math.cos(a)*r,-30,Math.sin(a)*r,Math.cos(a)*r,Math.max(y,h0*.3),Math.sin(a)*r);if(i<N){const k=i*2;idx.push(k,k+1,k+2,k+1,k+3,k+2);}}
-  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);
-  const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0x888888,side:THREE.DoubleSide,depthWrite:false}));return m;}
-// far ridge = a Central Mountain Range drawn from the data: annual fraud-case index 2014–2026* (2014 = 100),
-// spread across the view (2014 on the left, 2026 on the right); the highest peak, our "Yushan", is the 2024 fraud peak
+// Central Mountain Range backdrop: layered sharp ridges with a sea of clouds (雲海) between them.
+// The farthest ridge is drawn from the data: annual fraud-case index 2014–2026* (2014 = 100), left to right;
+// its highest summit, our "Yushan", is the 2024 fraud peak.
 const FR_RIDGE=[100,108,162,186,214,172,172,230,206,230,285,220,195];
-function dataRidge(r){const N=720,pos=[],idx=[],A0=Math.PI*1.5-.66,A1=Math.PI*1.5+.46;
-  const prof=u=>{const x=u*(FR_RIDGE.length-1),i=Math.min(FR_RIDGE.length-2,Math.floor(x)),f=x-i,p=j=>FR_RIDGE[Math.max(0,Math.min(FR_RIDGE.length-1,j))];
+const rid=(a,f,s)=>1-Math.abs(Math.sin(a*f+s));
+function band(r,yfn,N,uv){const pos=[],idx=[],uvs=[];for(let i=0;i<=N;i++){const a=i/N*Math.PI*2,yy=yfn(a);
+    pos.push(Math.cos(a)*r,yy[0],Math.sin(a)*r,Math.cos(a)*r,yy[1],Math.sin(a)*r);uvs.push(i/N*uv,0,i/N*uv,1);if(i<N){const k=i*2;idx.push(k,k+1,k+2,k+1,k+3,k+2);}}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));g.setIndex(idx);return g;}
+const PEAK={a:Math.PI*1.5,y:0,r:560};
+function rangeRidge(r,h0,amp,seed,data){const A0=Math.PI*1.5-.66,A1=Math.PI*1.5+.46,F=FR_RIDGE,n=F.length;
+  const prof=u=>{const x=u*(n-1),i=Math.min(n-2,Math.floor(x)),f=x-i,p=j=>F[Math.max(0,Math.min(n-1,j))];
     const a=p(i-1),b=p(i),c=p(i+1),d=p(i+2);return b+.5*f*(c-a+f*(2*a-5*b+4*c-d+f*(3*(b-c)+d-a)));};
-  for(let i=0;i<=N;i++){const a=i/N*Math.PI*2;let w=0,u=0;
-    if(a>A0&&a<A1){u=(a-A0)/(A1-A0);w=Math.sin(Math.PI*u);w=Math.pow(w,.2);}
-    const rock=1.8*Math.sin(a*61+1.7)+1.1*Math.sin(a*137+.4)+.6*Math.sin(a*263);
-    const base=30+16*(.55*Math.sin(a*3+1.3)+.3*Math.sin(a*7.3+2.6));
-    const data=20+(prof(u)-100)/185*78;
-    const y=lerp(base,data,w)+rock*(.5+.5*w);
-    pos.push(Math.cos(a)*r,-30,Math.sin(a)*r,Math.cos(a)*r,Math.max(y,10),Math.sin(a)*r);if(i<N){const k=i*2;idx.push(k,k+1,k+2,k+1,k+3,k+2);}}
-  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);
-  return new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0x888888,side:THREE.DoubleSide,depthWrite:false}));}
-const ridges=[dataRidge(520),ridge(420,16,12,4.1),ridge(330,9,7,7.7)];
-ridges.forEach((m,i)=>{m.renderOrder=i;sceneSky.add(m);});
+  const g=band(r,a=>{let y=h0+amp*(.5*rid(a,4,seed)+.3*rid(a,11,seed*2)+.2*rid(a,27,seed*3))-amp*.4;
+    if(data&&a>A0&&a<A1){const u=(a-A0)/(A1-A0),w=Math.pow(Math.sin(Math.PI*u),.2),d=36+(prof(u)-100)/185*88;
+      const crag=(.6*rid(a,90,1.1)+.4*rid(a,210,2.3))*(3+(d-36)*.09);y=lerp(y,d+crag-2,w);
+      if(y>PEAK.y){PEAK.y=y;PEAK.a=a;}}
+    return [-30,Math.max(y,3)];},data?900:540,1);
+  return new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0x888888,side:THREE.DoubleSide,depthWrite:false,transparent:true,fog:false}));}
+const cloudTex=(()=>{const W=1024,H=128,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const gr=x.createLinearGradient(0,0,0,H);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(.42,'rgba(255,255,255,.5)');gr.addColorStop(1,'rgba(255,255,255,.96)');
+  x.fillStyle=gr;x.fillRect(0,46,W,H-46);
+  const puff=(px,py,rr)=>{const g2=x.createRadialGradient(px,py,0,px,py,rr);g2.addColorStop(0,'rgba(255,255,255,.6)');g2.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g2;x.fillRect(px-rr,py-rr,rr*2,rr*2);};
+  for(let i=0;i<300;i++){const px=Math.random()*W,py=38+Math.random()*54,rr=10+Math.random()*28;puff(px,py,rr);if(px<rr)puff(px+W,py,rr);if(px>W-rr)puff(px-W,py,rr);}
+  const t=new THREE.CanvasTexture(c);t.wrapS=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;return t;})();
+function cloudBand(r,h,uv){return new THREE.Mesh(band(r,()=>[-2,h],360,uv),new THREE.MeshBasicMaterial({map:cloudTex,color:0xffffff,transparent:true,depthWrite:false,fog:false,side:THREE.DoubleSide}));}
+const RID=[rangeRidge(560,44,26,1.3,true),rangeRidge(450,30,20,4.1),rangeRidge(350,17,12,7.7),rangeRidge(290,8,6,2.9)];
+const CLD=[cloudBand(505,30,7),cloudBand(395,17,9)];
+const ridges=[...RID,...CLD];
+[RID[0],CLD[0],RID[1],CLD[1],RID[2],RID[3]].forEach((m,i)=>{m.renderOrder=i+1;sceneSky.add(m);});
+const RC=new THREE.Color(),RC2=new THREE.Color(),WHITE=new THREE.Color(1,1,1);
 // ground
 const gTex=(()=>{const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,512,512);
   for(let i=0;i<9000;i++){const v=200+Math.random()*55|0;x.fillStyle=`rgba(${v-20},${v-25},${v-35},.10)`;x.fillRect(Math.random()*512,Math.random()*512,2+Math.random()*3,2);}
@@ -878,7 +885,9 @@ function applySky(a,b,k){const A=SKY[a],B=SKY[b];
   skyU.uCl.value.copy(mix3(A.cl,B.cl,k));skyU.uSunK.value=lerp(A.k,B.k,k);skyU.uCA.value=lerp(A.ca,B.ca,k);
   skyU.uSun.value.set(lerp(A.sun[0],B.sun[0],k),lerp(A.sun[1],B.sun[1],k),-1).normalize();
   fog.color.copy(mix3(A.fog,B.fog,k));groundMat.color.copy(mix3(A.g,B.g,k));hemi.color.copy(mix3(A.hemi,B.hemi,k));
-  ridges.forEach((m,i)=>m.material.color.copy(mix3(A.r[i],B.r[i],k)));
+  RC.copy(mix3(A.r[0],B.r[0],k)).lerp(skyU.uZ.value,.14);RID[0].material.color.copy(RC);RC2.copy(mix3(A.r[1],B.r[1],k));
+  RID[1].material.color.copy(RC).lerp(RC2,.55);RID[2].material.color.copy(RC2);RID[3].material.color.copy(mix3(A.r[2],B.r[2],k));
+  CLD[0].material.color.copy(skyU.uH.value).lerp(WHITE,.5);CLD[1].material.color.copy(skyU.uH.value).lerp(WHITE,.68);
   sun.color.copy(mix3(A.s,B.s,k)).lerp(tmp2.set(0xffffff),.5);}
 
 // ---------- materials & builders ----------
@@ -1004,12 +1013,9 @@ add({type:'scene',num:'02',ch:0,page:2,X,ofs:.22,kicker:V('AT A GLANCE'),title:V
 X=SP*2;chap(0,X);
 // ===== 03 business problem =====
 add({type:'scene',num:'03',ch:1,page:4,X,ofs:.22,kicker:V('THE BUSINESS PROBLEM'),title:V('A bank’s fraud team has to plan its staffing months ahead'),
-  lines:[{t:'Business question: Can e-commerce data improve monthly fraud-case forecasts for staff planning?',b:0,bold:'Business question:'},
-    {t:'RQ1 · Are EC and fraud related once trend and season are removed?',b:1,bold:'RQ1 ·'},
-    {t:'RQ2 · Does past EC data make forecasts more accurate on unseen months?',b:1,bold:'RQ2 ·'},
-    {t:'Extension · Which months need extra staff next year?',b:1,bold:'Extension ·'}],
-  take:V('Takeaway · If EC adds no forecasting value, that is itself a finding: monitoring resources need not scale with e-commerce growth.'),
-  beats:[{sky:'day',cam:cam(X+2.6,1.4,4.4,X,.6,-5,{dur:3.2})},{sky:'day',cam:cam(X+3.6,1.5,-3,X,2.6,-19.5,{dur:3})}],
+  lines:[{t:V('Business question: Can historical e-commerce activity improve forecasts of monthly MOTO/EC fraud counts, and how can banks use those forecasts to plan monitoring resources?'),b:0,bold:'Business question:'}],
+  take:V('Takeaway · The manager needs a monthly fraud-case forecast, and evidence on whether EC growth should drive staffing.'),
+  beats:[{sky:'day',cam:cam(X+2.6,1.4,4.4,X,.6,-5,{dur:3.2,drift:V3(0,0,-.45)})},{sky:'day',cam:cam(X+3.6,1.5,-3,X,2.6,-19.5,{dur:3,rise:{py:.45,ty:.25}})}],
   build(si){const X0=this.X;const calTex=canvasTex(512,620,(x,w,h)=>{x.fillStyle='#FFFDF9';x.fillRect(0,0,w,h);x.fillStyle=C.orange;x.fillRect(0,0,w,96);
       x.fillStyle=C.navy;[150,362].forEach(cx=>{x.beginPath();x.arc(cx,48,14,0,7);x.fill();});x.strokeStyle='#E3DED3';x.lineWidth=3;
       for(let c=0;c<=7;c++){x.beginPath();x.moveTo(36+c*62.8,150);x.lineTo(36+c*62.8,580);x.stroke();}for(let r=0;r<=5;r++){x.beginPath();x.moveTo(36,150+r*86);x.lineTo(476,150+r*86);x.stroke();}});
@@ -1054,12 +1060,9 @@ add({type:'scene',num:'05',ch:2,page:7,X,ofs:.22,kicker:V('PREDICTION CONTRACT')
 X=SP*5;
 const ribbonScene={};
 add({type:'scene',num:'06',ch:2,page:8,X,ofs:.22,kicker:V('DATA'),title:V('Two public NCCC monthly series, 2014/01 – 2026/08'),
-  lines:[{t:'Target — monthly fraud case count (= review workload)',b:0,bold:'Target'},
-    {t:'Predictors — EC transaction count and past fraud',b:0,bold:'Predictors'},
-    {t:'Rule — use only data already published (lag k = 1; Backup B2)',b:0,bold:'Rule'},
-    {t:'Caveats — fraud includes MOTO, EC does not; EC counts, not amounts (Backup B7)',b:0,bold:'Caveats'}],
+  lines:[{t:V('MOTO/EC fraud count')+' — '+V('Primary target'),b:0},{t:V('EC transaction count')+' — '+V('Main external predictor'),b:0},{t:V('Past fraud counts')+' — '+V('Historical predictors'),b:0}],
   take:V('Takeaway · 152 months support seasonal models, two validation years and a one-year out-of-sample test.'),src:V('National Credit Card Center of R.O.C., public statistics: EC consumption and Taiwan fraud data'),
-  beats:[{sky:'day',cam:cam(X-9,2.6,6.5,X+2,.2,-1,{dur:3.2})}],
+  beats:[{sky:'day',cam:cam(X-9,2.6,6.5,X+2,.2,-1,{dur:3.2,drift:V3(.25,0,0)})}],
   build(si){const X0=this.X,N=152,dx=.15;const geo=new THREE.BoxGeometry(.11,.02,.5);
     const mk=c=>{const m=new THREE.InstancedMesh(geo,new THREE.MeshStandardMaterial({roughness:.9,emissive:0x2a2620}),N);for(let i=0;i<N;i++)m.setColorAt(i,new THREE.Color(c));root.add(m);return m;};
     const ecR=mk(0xD5E3F5),frR=mk(0xF6D9C2);Object.assign(ribbonScene,{ecR,frR,X0,N,dx});const M=new THREE.Matrix4(),Q=new THREE.Quaternion(),S1=V3(1,1,1);
@@ -1095,7 +1098,7 @@ X=SP*6;
 add({type:'scene',num:'08',ch:2,page:10,X,ofs:.22,kicker:V('FIRST LOOK · TREND'),title:V('E-commerce grew 22-fold; fraud cases only doubled'),lines:[],
   take:V('Takeaway · Levels look related only because both trend up; in growth rates the link is weak (correlation 0.18), so we test the link in growth rates and forecast with differenced models.'),
   src:V('Source: NCCC; team calculation. *2026 = Jan–Aug'),
-  beats:[{sky:'day',cam:frm(X,2.2,10.6,4.8,{dur:3})}],
+  beats:[{sky:'day',cam:frm(X,2.2,10.6,4.8,{dur:3,rise:{py:.8,ty:.3}})}],
   build(si){const X0=this.X,U=.0018,sx=.7;const ec=[],fr=[];
     for(let i=0;i<13;i++){ec.push(stack(.28,.5,X0-4.2+i*sx-.16,-.25,'blue'));fr.push(stack(.28,.5,X0-4.2+i*sx+.16,.25,'orange'));
       if(i%3===0||i===12)tag(si,0,.6,()=>V3(X0-4.2+i*sx,0,.75),{l:YEARS[i],cls:'axis down'});}
@@ -1173,10 +1176,8 @@ add({type:'scene',num:'12',ch:3,page:15,X,ofs:.22,kicker:V('MODELS COMPARED'),ti
 // ===== 13 evaluation design =====
 X=SP*11;
 add({type:'scene',num:'13',ch:3,page:16,X,ofs:.22,kicker:V('EVALUATION DESIGN'),title:V('Choose models on validation data, test once on unseen data'),
-  lines:[{t:'Pairs — M1 vs M2 (regression without / with EC) and M3 vs M4 (SARIMA without / with EC), same forecast dates',b:0,bold:'Pairs'},
-    {t:'Benchmarks — repeat last month, repeat same month last year; Random Forest for reference',b:0,bold:'Benchmarks'},
-    {t:'Split — train 2014–2023; two validation years pick the EC lag; lock, then test once on 12 unseen months. MAE is the primary metric.',b:0,bold:'Split'}],
-  take:V('Takeaway · Each pair differs only by the EC variable, and choices were locked before the test year, so the gap is an honest measure of EC’s value.'),src:'Robustness: 2019 break indicator and a check excluding 2020–21 (Backup B1). SARIMA orders by AIC on training data.',
+  lines:[{t:V('Expanding-window, rolling-origin forecasts (24 origins) to pick the EC lag; SARIMA orders set by AIC on training data'),b:0},{t:V('Lock choices, then 12 rolling forecasts, refitting at each origin'),b:0}],
+  take:V('Takeaway · Model choices were locked before the test year, so the test is an honest check.'),src:V('Robustness: exclude 2020–2021 and add a 2019 structural-break indicator'),
   beats:[{sky:'day',cam:cam(X+5.5,2.4,6.2,X+8.5,.2,-.3,{dur:3})}],
   build(si){const X0=this.X,N=152,dx=.12;const geo=new THREE.BoxGeometry(.1,.03,.9);const m=new THREE.InstancedMesh(geo,new THREE.MeshStandardMaterial({roughness:.9,emissive:0x1a1814}),N);
     for(let i=0;i<N;i++)m.setColorAt(i,new THREE.Color(i<116?0x2B3A5E:i<140?0x2F6DB5:0xC8611E));root.add(m);
@@ -1195,7 +1196,7 @@ add({type:'scene',num:'13',ch:3,page:16,X,ofs:.22,kicker:V('EVALUATION DESIGN'),
 X=SP*12;chap(3,X);
 // ===== 14 RQ1 result =====
 add({type:'scene',num:'14',ch:4,page:18,X,ofs:.22,kicker:V('RESULT · RQ1 EXPLANATION'),q:{h:V('RQ1 · EXPLANATION'),t:RQ1Q,cls:'blue'},title:V('Fraud and EC move together monthly, not year over year'),
-  lines:[{t:'Same month: 10% more EC, about 7% more fraud.',b:0},{t:'Year over year: no evidence once fraud’s own momentum is included.',b:0},
+  lines:[{t:'Same month: 10% more EC transactions, about 7% more fraud cases.',b:0},{t:'Year over year: no evidence once fraud’s own momentum is included.',b:0},
     {t:'Same-month EC is unknown at forecast time, so RQ2 tests prediction directly.',b:0}],
   take:V('Takeaway · EC and fraud rise and fall together month to month, but we find no evidence that faster EC growth brings faster fraud growth.'),
   src:V('OLS on log changes, Newey–West SEs (12 lags); month-on-month model with month dummies; YoY model with lagged fraud growth'),
@@ -1232,7 +1233,7 @@ function tearSheet(tex,w,h,x,z){const J=jag.map(([a,b])=>[a*w,b*h]);
 add({type:'scene',num:'16',ch:4,page:20,X,ofs:.22,kicker:V('RESULT · RQ2 PREDICTION'),q:{h:V('RQ2 · PREDICTION'),t:RQ2Q,cls:'orange'},title:V('Adding e-commerce data does not reliably improve the forecast'),
   lines:[{t:V('Change in MAE when EC is added (negative = better).'),b:0}],
   take:V('Takeaway · EC does not reliably improve the forecast: the SARIMA gain is not significant (p = 0.33 over 36 months) and the regression was significantly worse in the test year (p < 0.001). Plan workload from fraud’s own momentum and season.'),
-  beats:[{sky:'dusk',cam:frm(X,.9,7.2,2.6,{dur:3})}],
+  beats:[{sky:'dusk',cam:frm(X,.9,7.2,2.6,{dur:3})},{sky:'dusk',cam:frm(X,.8,7,2.4,{dur:1.5})}],
   build(si){const X0=this.X;const t13=sheet(bigTextTex(V('−13%'),C.blue),1.3,.82,X0-2.9,0),t17=tearSheet(bigTextTex(V('+17%'),C.orange),1.3,.82,X0-1.4,0),
       s1=sheet(bigTextTex(V('−1%'),C.blue),1.3,.82,X0+1.3,0),s2=sheet(bigTextTex(V('−1%'),C.blue),1.3,.82,X0+2.8,0);
     tag(si,0,1.6,()=>V3(X0-2.15,1.05,0),{h:V('M2 VS M1 · REGRESSION'),l:V('The gain does not hold on unseen data.'),cls:'orange'});
@@ -1240,7 +1241,7 @@ add({type:'scene',num:'16',ch:4,page:20,X,ofs:.22,kicker:V('RESULT · RQ2 PREDIC
     [[X0-2.9,V('validation error')],[X0-1.4,V('test error')],[X0+1.3,V('validation error')],[X0+2.8,V('test error')]].forEach(([x,l])=>tag(si,0,1.2,()=>V3(x,0,.45),{l,cls:'axis down'}));
     return (rb,t)=>{const up=(d)=>rb<0?0:rb>0?1:EI(t,d,.9);t13.rotation.x=-Math.PI/2*(1-up(.4));const u17=rb<0?0:EI(rb===0?t:99,.6,.9);
       s1.rotation.x=-Math.PI/2*(1-up(.9));s2.rotation.x=-Math.PI/2*(1-up(1.1));
-      const k=rb<0?0:rb>0?1:EI(t,2.8,1.6),k2=k*k;
+      const k=rb<1?0:rb>1?1:EI(t,.4,1.6),k2=k*k;
       t17.L.rotation.set(-Math.PI/2*(1-u17)-k2*1.1,0,k*.5);t17.L.position.set(X0-1.4-k*.6,.003+Math.sin(k*Math.PI)*.25,k*.5);
       t17.R.rotation.set(-Math.PI/2*(1-u17)-k2*1.3,0,-k*.45);t17.R.position.set(X0-1.4+k*.65,.003+Math.sin(k*Math.PI)*.2,k*.6);};}});
 // ===== 17 next 12 months =====
@@ -1280,9 +1281,9 @@ add({type:'scene',num:'17',ch:4,page:23,X,ofs:.22,kicker:V('EXTENSION · NEXT 12
 X=SP*16;chap(4,X);
 // ===== 18 business use =====
 add({type:'scene',num:'18',ch:5,page:25,X,ofs:.22,kicker:V('BUSINESS USE'),title:V('From forecast to monitoring plan'),
-  lines:[{t:'Risk calendar — add capacity for 2026/12 and summer 2027; February is quietest, so schedule leave and training then.',b:0,bold:'Risk calendar'},
+  lines:[{t:'Risk calendar — add capacity for 2026/12 and summer 2027; schedule leave and training in February.',b:0,bold:'Risk calendar'},
     {t:'Staffing — base capacity on the forecast, surge capacity on the 80% upper bound.',b:0,bold:'Staffing'},
-    {t:'Early warning — one month above the upper bound: check the cause; two months in a row: escalate as a possible new fraud pattern.',b:0,bold:'Early warning'}],
+    {t:'Early warning — one month above the bound: check the cause; two in a row: escalate.',b:0,bold:'Early warning'}],
   take:V('Takeaway · Size the team on fraud’s own momentum and season, not on e-commerce growth. A bank converts cases to reviewers with its own market share and minutes per case.'),
   beats:[{sky:'gold',cam:frm(X,1.55,7.2,3.0,{dur:3,up:.12})}],
   build(si){const X0=this.X,BW=1.0,BH=1.24,REF=46,gap=.1,CWd=1.12,RH=1.42;const busy=new Set([3,10,11]),quiet=5;
@@ -1317,6 +1318,7 @@ add({type:'scene',num:'19',ch:5,page:28,X,ofs:0,close:true,beats:[{sky:'sunset',
     const bq=(x,y,z)=>new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x,y,z));
     const qFace=bq(V3(1,0,0),V3(0,0,-1),V3(0,1,0));
     const fq=f=>{const r=V3(0,1,0).cross(f).normalize();return bq(r,f.clone().cross(r).normalize(),f);};
+    tag(si,1,1.6,()=>V3(camera.position.x+Math.cos(PEAK.a)*PEAK.r,PEAK.y+3,camera.position.z+Math.sin(PEAK.a)*PEAK.r),{h:'CENTRAL MOUNTAIN RANGE',n:'2024',l:'This ridge is our fraud-case curve, 2014–2026*. Its summit is the 2024 peak.',cls:'orange'});
     const C0=V3(X0,1.6,0),path=new THREE.CatmullRomCurve3([C0.clone(),V3(X0-.3,2.2,-2.5),V3(X0-1.6,3.6,-9),V3(X0-3.4,5.0,-19),V3(X0-5.5,6.6,-34)],false,'centripetal');
     return (rb,t)=>{const T=rb<1?-1:rb>1?99:t;
       if(T<0){morph(0);grp.position.copy(C0);grp.quaternion.copy(qFace);grp.scale.setScalar(1);mesh.material.opacity=1;grp.visible=true;return;}
@@ -1504,35 +1506,30 @@ const PLANE=(()=>{
 })();
 
 // ---------- beats ----------
-const MAIN=new Set(['01','03','06','08','13','14','15','16','17','18','19']);
-const MAINSC=SC.filter(s=>s.type==='scene'&&MAIN.has(s.num));const MAINIDX=new Map(MAINSC.map((s,i)=>[s,i+1]));
-const CHFIRST=new Set();{const seen=new Set();MAINSC.forEach(s=>{if(s.ch>0&&!seen.has(s.ch)){seen.add(s.ch);CHFIRST.add(s);}});}
-const BEATS=[];SC.filter(s=>s.type==='flat'||MAINIDX.has(s)).forEach(s=>s.beats.forEach((b,k)=>BEATS.push({s,k,...b})));
-let coaster=null,flight=null,arrive=0;const TS=.45,SPD=1.35,FS=1.55;let fadeJ=null;let bi=0,bt0=now(),settled=false,camDur=1,camDelay=0,skyFrom='dawn',ofsNow=0,ofsFrom=0;
+const BEATS=[];SC.forEach(s=>s.beats.forEach((b,k)=>BEATS.push({s,k,...b})));
+let coaster=null,flight=null,arrive=0;const TS=.5,SPD=1.35,FS=1.9;const cine=c=>{const a=Math.min(1,c*4);return a*a*(3-2*a)*(1-Math.pow(1-c,3));};let bi=0,bt0=now(),settled=false,camDur=1,camDelay=0,skyFrom='dawn',ofsNow=0,ofsFrom=0;
 const camFrom={p:V3(0,0,0),t:V3(0,0,0)},camNow={p:V3(0,0,0),t:V3(0,0,0)};let timer0=null;
 function fitBoring(){const v=camera.fov*Math.PI/180,a=camera.aspect;const dH=(PH/2)/Math.tan(v/2),dW=(PW/2)/(Math.tan(v/2)*a);return V3(0,STACK_H+PH/2,Math.min(dH,dW)*.999);}
 function camTarget(b){const B=BEATS[b];if(B.s.type==='flat')return {p:camNow.p.clone(),t:camNow.t.clone()};if(B.ov)return {p:B.ov.p.clone(),t:B.ov.t.clone()};if(B.cam.fit){const f=fitBoring();return {p:B.cam.fit.clone().add(V3(0,0,f.z)),t:B.cam.fit.clone()};}return {p:B.cam.p?B.cam.p.clone():fitBoring(),t:B.cam.t.clone()};}
 function goBeat(b,o={}){if(b<0||b>=BEATS.length)return;
   const prevB=BEATS[bi];skyFrom=prevB.sky||skyFrom;camFrom.p.copy(camNow.p);camFrom.t.copy(camNow.t);ofsFrom=ofsNow;
   bi=b;bt0=now();settled=!!o.settled;const B=BEATS[b];camDur=o.settled?.7:(B.cam?.dur||2.4)*(B.s.cover?1:TS);camDelay=o.settled?0:(B.cam?.delay||0)*(B.s.cover?1:TS);
-  coaster=null;flight=null;fadeJ=null;PLANE.hide();MOSAIC.hide();
-  if(!o.settled&&!o.instant&&prevB.s!==B.s&&B.s.type==='scene'&&prevB.s.type==='scene'&&!prevB.s.cover&&Math.abs(prevB.s.X-B.s.X)>SP*1.6){
-    fadeJ={out:.22,hold:.06,inn:.38};camDur=.001;camDelay=0;arrive=fadeJ.out+fadeJ.hold;updUI();updNotes();try{history.replaceState(null,'','#'+(B.s.key||('s'+B.s.num)));}catch(e){}return;}
+  coaster=null;flight=null;PLANE.hide();MOSAIC.hide();
   if(!o.settled&&!o.instant&&prevB.s!==B.s&&B.s.type!=='flat'&&prevB.s.type!=='flat'&&!B.s.cover){
     const ride=prevB.s.ride&&prevB.k===prevB.s.beats.length-1?prevB.s.ride:null;
     if(!ride&&prevB.s.fold&&B.s.type==='chap'&&prevB.k===prevB.s.beats.length-1){
       const kind=B.s.ch===3?'swirl':B.s.ch===4?'stream':'plane';
       flight=kind==='plane'?PLANE.make(prevB.s.fold(),B.s.ch):MOSAIC.make(prevB.s.fold(),B.s.ch,kind);flight.kind=kind;flight.from={p:camFrom.p.clone(),t:camFrom.t.clone()};B.ov={p:flight.pF.clone(),t:flight.tF.clone()};
-      camDur=6.2/FS;camDelay=0;coaster=null;arrive=5.45/FS;updUI();updNotes();try{history.replaceState(null,'','#'+(B.s.key||('s'+B.s.num)));}catch(e){}return;}
+      camDur=6.2/FS;camDelay=0;coaster=null;arrive=5.45/FS;updUI();updNotes();try{if(B.s.key||B.s.num)history.replaceState(null,'','#'+(B.s.key||('s'+B.s.num)));}catch(e){}return;}
     if(ride&&B.s.type==='chap'){const n=ride.length,e=ride[n-1],d=e.clone().sub(ride[n-2]).setY(0).normalize();
       const p=e.clone().addScaledVector(d,9).add(V3(0,4.6,1.7));B.ov={p,t:p.clone().addScaledVector(d,16).add(V3(0,-3.2,0))};}
-    const dist=camFrom.p.distanceTo(camTarget(b).p);camDur=ride?2.6:Math.min(1.9,Math.max(1.1,.9+dist/SP*.35));camDelay=0;coaster=FX.makePath(camFrom.p.clone(),camTarget(b).p,ride,camFrom.t.clone());
+    camDur=ride?3.4:Math.max(camDur,1.4);camDelay=0;coaster=FX.makePath(camFrom.p.clone(),camTarget(b).p,ride,camFrom.t.clone());
     if(B.s.type==='chap')FX.burst(B,b);}
   arrive=o.settled||o.instant||B.s.type==='flat'?0:camDelay+camDur*(coaster?(coaster.ride?.8:.6):.5);
   if(B.s.cover)arrive=0;
   if(o.instant){const k=camTarget(b);camNow.p.copy(k.p);camNow.t.copy(k.t);camFrom.p.copy(k.p);camFrom.t.copy(k.t);camDur=.001;ofsFrom=ofsNow=B.s.ofs||0;}
   if(timer0==null&&!o.instant)timer0=now();
-  updUI();updNotes();try{history.replaceState(null,'','#'+(B.s.key||('s'+B.s.num)));}catch(e){}}
+  updUI();updNotes();try{if(B.s.key||B.s.num)history.replaceState(null,'','#'+(B.s.key||('s'+B.s.num)));}catch(e){}}
 const next=()=>goBeat(bi+1),prev=()=>goBeat(bi-1,{settled:true});
 
 // ---------- UI text ----------
@@ -1542,37 +1539,41 @@ function updUI(){const B=BEATS[bi],s=B.s;
   const same=s.type==='scene'&&P.dataset.si===String(s.si)&&P.classList.contains('on');
   if(!same){P.classList.remove('on');TK.classList.remove('on');}CHP.classList.remove('on');CL.classList.remove('on');
   (updUI.ts||[]).forEach(clearTimeout);updUI.ts=[];const later=(f,ms)=>updUI.ts.push(setTimeout(f,ms));
-  const delay=Math.max(40,Math.min(arrive*1000,fadeJ?320:260));
+  const delay=Math.max(40,s.type==='chap'?arrive*1000:Math.min(arrive*1000,300));
   if(s.type==='scene'&&!s.cover&&!s.close){
     if(same){later(()=>P.querySelectorAll('p').forEach(p=>p.classList.toggle('vis',+p.dataset.b<=B.k)),delay);return progUI(s,B);}
     later(()=>{P.dataset.si=s.si;
-      P.innerHTML=(CHFIRST.has(s)?`<div class="chip"><i>${CH[s.ch-1].n}</i>${esc(CH[s.ch-1].t)}</div>`:'')+`<div class="kick">${esc(s.kicker)}</div>`+(s.q?`<div class="q ${s.q.cls}"><b>${esc(s.q.h)}</b> ${esc(s.q.t)}</div>`:'')+`<h1>${esc(s.title)}</h1>`+
+      P.innerHTML=`<div class="kick">${esc(s.kicker)}</div>`+(s.q?`<div class="q ${s.q.cls}"><b>${esc(s.q.h)}</b> ${esc(s.q.t)}</div>`:'')+`<h1>${esc(s.title)}</h1>`+
         (s.lines||[]).map(l=>`<p data-b="${l.b}">${l.bold?`<b>${esc(l.bold)}</b>${esc(l.t.slice(l.bold.length))}`:esc(l.t)}</p>`).join('')+(s.src?`<div class="src">${esc(s.src)}</div>`:'');
       P.querySelectorAll('p').forEach(p=>p.classList.toggle('vis',+p.dataset.b<=B.k));
-      const tk=s.take;const i=tk.indexOf(' · ');TK.innerHTML=`<b>${esc(tk.slice(0,i))}</b>${esc(tk.slice(i))}`;},Math.min(delay-20,520));
+      const tk=s.take;const i=tk.indexOf(' · ');TK.innerHTML=`<b>${esc(tk.slice(0,i))}</b>${esc(tk.slice(i))}`;fitPanel();},Math.min(delay-20,520));
     later(()=>{P.classList.add('on');TK.classList.add('on');},delay);
   }else P.dataset.si='';
   if(s.type==='chap'){const c=CH[s.ch-1];later(()=>{CHP.innerHTML=`<div class="cn">${c.n}</div><h1>${esc(c.t)}</h1><p>${esc(c.s)}</p>`;},Math.min(delay-20,520));later(()=>CHP.classList.add('on'),delay);}
   if(s.close&&B.k===1){later(()=>{CL.innerHTML=`<div class="pill">${esc(V('Thank you'))}</div><h1>${esc(V('Questions?'))}</h1><p>${esc(V('Plan fraud monitoring on fraud’s own momentum and season, not on e-commerce growth.'))}</p><div class="team">${esc(V('Team 1 · Koning · Emily · Matthew · Cindy · Gary · Hayes'))}</div>`;},300);later(()=>CL.classList.add('on'),delay);}
   progUI(s,B);}
+// shrink the panel to fit above the takeaway bar instead of clipping it
+function fitPanel(){const P=$('panel'),TK=$('take');if(!P.innerHTML)return;P.style.scale='';const hid=[...P.querySelectorAll('p:not(.vis)')];hid.forEach(p=>p.style.display='block');
+  const top=P.offsetTop,lim=(TK.innerHTML?TK.offsetTop:innerHeight)-innerHeight*.035,h=P.offsetHeight;hid.forEach(p=>p.style.display='');
+  const k=Math.min(1,(lim-top)/h);P.style.scale=k<.999?String(Math.max(.6,k)):'';}
 function progUI(s,B){
   // progress
   const pr=$('prog');
   const cur=s.type==='flat'?-1:s.ch;pr.innerHTML=CH.map((c,i)=>`<span class="${i+1===cur?'cur':i+1<cur||cur===-1?'done':''}">${c.n}${i+1===cur?' '+esc(c.t):''}</span>`).join('')+
-    `<i>${s.type==='flat'?'Backup '+s.num:s.type==='chap'?'':(MAINIDX.get(s)||'')+' / '+MAINSC.length}</i>`;
+    `<i>${s.type==='flat'?'Backup '+s.num:s.type==='chap'?'':s.num+' / 19'}</i>`;
   pr.classList.toggle('on',!s.cover&&s.type!=='flat');
 }
 // ---------- notes ----------
 function fmtT(x){x=Math.max(0,Math.floor(x));return String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0');}
 function updNotes(){const el=$('notes');if(el.hidden)return;const B=BEATS[bi],s=B.s,n=PAGES[s.page];
-  const lab=s.type==='chap'?`Chapter ${CH[s.ch-1].n}`:s.type==='flat'?`備用頁 ${s.num}`:`${MAINIDX.get(s)||s.num} / ${MAINSC.length}`;
+  const lab=s.type==='chap'?`Chapter ${CH[s.ch-1].n}`:s.type==='flat'?`備用頁 ${s.num}`:`${s.num} / 19`;
   el.innerHTML=`<div class="nh"><span><b>${lab}</b>${s.beats.length>1?`　第 ${B.k+1}/${s.beats.length} 拍`:''}　pptx p.${s.page}</span><span id="nTime"></span></div>`+
    `<div class="row"><span class="tag2">EN</span><p lang="en">${esc(n.en)}</p></div><div class="row"><span class="tag2">中文</span><p class="zh" lang="zh-Hant">${esc(n.zh)}</p></div>`+
    (n.plain?`<div class="row"><span class="tag2">白話</span><p class="pl" lang="zh-Hant">${esc(n.plain)}</p></div>`:'');tick();}
 function tick(){const e=$('nTime');if(!e)return;const x=timer0==null?0:now()-timer0;e.textContent=`計時 ${fmtT(x)} / 10:00`;e.className=x>600?'late':'';}
 setInterval(tick,500);
 let toastT;function toast(s,ms=2600){const e=$('toast');e.textContent=s;e.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>e.style.opacity=0,ms);}
-const HELP=[['→ 空白鍵 PageDown','下一步'],['← PageUp','上一步'],['N','講者備註（中英＋白話、計時）'],['數字 + Enter','跳到第幾個場景（1–11）'],['B 或 .','黑畫面'],['F','全螢幕'],['T','計時歸零'],['Home / End','開場 / 結尾'],['?','這個說明']];
+const HELP=[['→ 空白鍵 PageDown','下一步'],['← PageUp','上一步'],['N','講者備註（中英＋白話、計時）'],['數字 + Enter','跳到第幾個場景（1–19）'],['B 或 .','黑畫面'],['F','全螢幕'],['T','計時歸零'],['Home / End','開場 / 結尾'],['?','這個說明']];
 function toggleHelp(){const h=$('help');if(!h.hidden){h.hidden=true;return;}h.innerHTML=HELP.map(([k,v])=>`<b>${esc(k)}</b><span>${esc(v)}</span>`).join('');h.hidden=false;}
 
 // ---------- per-frame ----------
@@ -1582,9 +1583,7 @@ function update(t){const B=BEATS[bi],s=B.s,T=settled?99:t;
   if(s.close&&B.k===0&&!settled&&t>arrive+1.6){goBeat(bi+1);return update(0);}
   SC.forEach((sc,i)=>{if(!UPD[i])return;const rb=i<s.si?99:i>s.si?-1:B.k;UPD[i](rb,rb===B.k?(s.cover?T:(T-arrive)*SPD):99);});ribbonUpdate();
   if(s.type==='flat'){FLAT.draw(fc,s.key,T);return;}
-  const FO=$('fadeov'),FJ=fadeJ&&!settled?fadeJ:null;if(FJ){const a=t<FJ.out?t/FJ.out:t<FJ.out+FJ.hold?1:1-(t-FJ.out-FJ.hold)/FJ.inn;FO.style.opacity=clamp(a);
-    if(t>FJ.out+FJ.hold+FJ.inn){fadeJ=null;FO.style.opacity=0;}}else if(FO.style.opacity&&FO.style.opacity!=='0')FO.style.opacity=0;
-  const k=camTarget(bi),ct=settled?(t/camDur):((t-camDelay)/camDur),e=FJ?(t<FJ.out?0:1):eio(clamp(ct));
+  const k=camTarget(bi),ct=settled?(t/camDur):((t-camDelay)/camDur),e=eio(clamp(ct));
   let roll=0;
   if(flight&&!settled){const r=(flight.kind==='plane'?PLANE:MOSAIC).at(flight,t*FS,flight.from);camNow.p.copy(r.p);camNow.t.copy(r.t);if(t*FS>6.4){flight=null;PLANE.hide();MOSAIC.hide();}}else
   if(coaster&&!settled&&coaster.ride){const c=clamp(ct),sm=x=>x*x*(3-2*x),C=coaster;
@@ -1595,22 +1594,45 @@ function update(t){const B=BEATS[bi],s=B.s,T=settled?99:t;
     if(c<C.f){const x=c/C.f,u=x*x;P=C.ac.getPointAt(u);look=ahead(0);camNow.t.lerpVectors(C.t0,look,sm(x));}
     else{const y=(c-C.f)/(1-C.f),u=1-(1-y)*(1-y);P=C.mc.getPointAt(u);look=ahead(u);const w=sm(clamp((u-.7)/.3));camNow.t.lerpVectors(look,k.t,w);}
     camNow.p.copy(P);}
-  else if(coaster&&!settled){const c=clamp(ct),sm=x=>x*x*(3-2*x),ec=sm(c);const P=coaster.curve.getPointAt(ec);camNow.p.copy(P);
-    if(!coaster.ride)camNow.t.lerpVectors(coaster.t0,k.t,sm(c));}
+  else if(coaster&&!settled){const c=clamp(ct),ec=cine(c);const P=coaster.curve.getPointAt(ec);camNow.p.copy(P);
+    if(!coaster.ride)camNow.t.lerpVectors(coaster.t0,k.t,ec);}
   else camNow.p.lerpVectors(camFrom.p,k.p,e),camNow.t.lerpVectors(camFrom.t,k.t,e);
-  const dr=B.cam.drift;if(dr&&!settled){const d=Math.min(Math.max(0,t-camDelay-camDur*.6),10);camNow.p.addScaledVector(dr,d);camNow.t.addScaledVector(dr,d);}
-  const rz=B.cam.rise;if(rz&&!settled&&s.riseK!=null){const r=s.riseK;camNow.t.y=lerp(rz.ty,camNow.t.y,r);camNow.p.y=lerp(rz.py,camNow.p.y,r);}
+  const dr=B.cam.drift;if(dr&&!settled){const dd=Math.max(0,t-camDelay-camDur*.85),d=Math.min(dd<1.2?dd*dd/2.4:dd-.6,10);camNow.p.addScaledVector(dr,d);camNow.t.addScaledVector(dr,d);}
+  const rz=B.cam.rise;if(rz&&!settled&&s.riseK!=null){const r=s.riseK,w=e;camNow.t.y=lerp(camNow.t.y,lerp(rz.ty,camNow.t.y,r),w);camNow.p.y=lerp(camNow.p.y,lerp(rz.py,camNow.p.y,r),w);}
   ofsNow=lerp(ofsFrom,s.ofs||0,e);
   const sw=bi===0?0:clamp((t-(B.cam.delay||0))/2),tm=now();
   camera.position.set(camNow.p.x+Math.sin(tm*.23)*.05*sw,camNow.p.y+Math.sin(tm*.31)*.025*sw,camNow.p.z);camera.lookAt(camNow.t);if(roll)camera.rotateZ(roll);FX.update(tm,s,B);
   const w=innerWidth,h=innerHeight;camera.setViewOffset(w,h,-ofsNow*w,0,w,h);camera.updateMatrixWorld();
-  applySky(skyFrom,B.sky,settled?1:FJ?(t<FJ.out?0:1):E(t,camDelay,camDur));skyU.uT.value=tm;
+  applySky(skyFrom,B.sky,settled?1:E(t,camDelay,camDur));skyU.uT.value=tm;
   ridges.forEach(m=>m.position.set(camera.position.x,0,camera.position.z));skyMesh.position.copy(camera.position);ground.position.set(camera.position.x,0,camera.position.z);gTex.offset.set(camera.position.x/1600*220,-camera.position.z/1600*220);
   // tags
-  for(const g of TAGS){const vis=g.si===s.si&&(B.k>g.beat||(B.k===g.beat&&(T-arrive)*SPD>=g.at));
-    if(vis){const [x,y,z]=proj(g.anchor());g.el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;g.el.classList.toggle('on',z<1);}else g.el.classList.remove('on');}
+  layoutTags(s,B,T);
   drawCursor(-1);
 }
+const rectOf=el=>{const r=el.getBoundingClientRect();return {x:r.left,y:r.top,w:r.width,h:r.height};};
+const hitAny=(r,list,pad)=>list.some(o=>r.x<o.x+o.w+pad&&r.x+r.w+pad>o.x&&r.y<o.y+o.h+pad&&r.y+r.h+pad>o.y);
+let TAGORD=null;
+function layoutTags(s,B,T){if(!TAGORD)TAGORD=[...TAGS].sort((a,b)=>(b.el.classList.contains('axis')?1:0)-(a.el.classList.contains('axis')?1:0));
+  const W=innerWidth,H=innerHeight,U=Math.min(W/100,H*1.7778/100),obs=[];
+  for(const id of ['panel','take','prog','close'])if($(id).classList.contains('on'))obs.push(rectOf($(id)));
+  const placed=[];
+  for(const g of TAGORD){const vis=g.si===s.si&&(B.k>g.beat||(B.k===g.beat&&(T-arrive)*SPD>=g.at));
+    if(!vis){g.el.classList.remove('on');g.dx=g.dy=null;continue;}
+    const [x,y,z]=proj(g.anchor());if(z>=1){g.el.classList.remove('on');continue;}
+    if(g.w==null||g.sw!==W){g.w=g.el.offsetWidth;g.h=g.el.offsetHeight;g.sw=W;}
+    const cl=g.el.classList,ax=cl.contains('axis'),dn=cl.contains('down'),up=cl.contains('up');
+    const bx=x-g.w/2,by=ax?(dn?y+.4*U:up?y-g.h-.4*U:y-g.h/2):(dn?y+.8*U:y-g.h-.8*U);
+    let tx=0,ty=0;
+    if(!ax){const m=U*.9,c=[[0,0]];for(let k=1;k<=7;k++){const d=k*U*1.5;c.push([0,dn?d:-d],[d*1.5,0],[-d*1.5,0],[0,dn?-d:d]);}
+      let best=null,fall=null;
+      for(const [cx,cy] of c){const r={x:bx+cx,y:by+cy,w:g.w,h:g.h};
+        r.x+=Math.max(m-r.x,0)-Math.max(r.x+r.w-(W-m),0);r.y+=Math.max(m-r.y,0)-Math.max(r.y+r.h-(H-m),0);
+        if(!fall)fall=[r.x-bx,r.y-by];
+        if(!hitAny(r,obs,U*.6)&&!hitAny(r,placed,U*.5)){best=[r.x-bx,r.y-by];break;}}
+      [tx,ty]=best||fall;placed.push({x:bx+tx,y:by+ty,w:g.w,h:g.h});}
+    else placed.push({x:bx,y:by,w:g.w,h:g.h});
+    if(g.dx==null){g.dx=tx;g.dy=ty;}else{g.dx=lerp(g.dx,tx,.22);g.dy=lerp(g.dy,ty,.22);}
+    g.el.style.transform=`translate(${(x+g.dx).toFixed(1)}px,${(y+g.dy).toFixed(1)}px)`;cl.add('on');}}
 function drawCursor(t){ox.clearRect(0,0,ov.width,ov.height);if(t<0||t>3.2)return;const sc=SC[0];
   const pa=sc.geo.attributes.position.array,i=pa.length-3;const br=sc.paper.localToWorld(V3(pa[i],pa[i+1],pa[i+2]));
   let [cx,cy]=proj(br);const dpr=ov.width/innerWidth;cx=cx*dpr-ov.width*.035;cy=cy*dpr-ov.height*.06;
@@ -1631,7 +1653,7 @@ let nb='',nbT;
 addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;
   if(k==='Escape'){$('help').hidden=true;$('black').hidden=true;return;}
   if(/^[0-9]$/.test(k)){nb+=k;clearTimeout(nbT);nbT=setTimeout(()=>nb='',1800);toast('跳到場景 '+nb+'（按 Enter）',1500);return;}
-  if(k==='Enter'&&nb){const n=parseInt(nb,10);nb='';const i=BEATS.findIndex(b=>b.s.type==='scene'&&MAINIDX.get(b.s)===n&&b.k===0);if(i>=0)goBeat(i,{settled:true});e.preventDefault();return;}
+  if(k==='Enter'&&nb){const n=parseInt(nb,10);nb='';const i=BEATS.findIndex(b=>b.s.type==='scene'&&+b.s.num===n);if(i>=0)goBeat(i,{settled:true});e.preventDefault();return;}
   if(!$('black').hidden&&!['b','B','.'].includes(k))$('black').hidden=true;
   switch(k){case 'ArrowRight':case 'ArrowDown':case ' ':case 'PageDown':case 'Enter':e.preventDefault();next();break;
     case 'ArrowLeft':case 'ArrowUp':case 'PageUp':case 'Backspace':e.preventDefault();prev();break;
@@ -1645,7 +1667,7 @@ cv.addEventListener('contextmenu',e=>{e.preventDefault();prev();});
 let tx0=null;addEventListener('touchstart',e=>{tx0=e.touches[0].clientX;},{passive:true});
 addEventListener('touchend',e=>{if(tx0==null)return;const dx=e.changedTouches[0].clientX-tx0;tx0=null;if(Math.abs(dx)>40)dx<0?next():prev();},{passive:true});
 let idleT;addEventListener('mousemove',()=>{document.body.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>document.body.classList.add('idle'),2000);});
-addEventListener('resize',()=>R&&resize());
+addEventListener('resize',()=>{R&&resize();fitPanel();TAGS.forEach(g=>g.w=null);});
 (async function boot(){
   try{await document.fonts.load("700 150px 'Archivo'");await document.fonts.load("760 300px 'Archivo'");await document.fonts.load("400 28px 'Archivo'");await document.fonts.ready;}catch(e){}
   if(!R){$('load').textContent='這台電腦無法使用 WebGL，3D 版無法播放。請改用 Chrome，或使用平面版。';return;}
