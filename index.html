@@ -1041,7 +1041,7 @@ add({type:'scene',num:'02',ch:0,page:2,X,ofs:.22,kicker:V('AT A GLANCE'),title:V
   beats:[{sky:'day',cam:frm(X-2.45,2.4,3.6,5.2,{dur:3.4,rise:{py:.9,ty:.35}})},{sky:'day',cam:frm(X+1.5,.6,3.4,1.9,{dur:2.6})},{sky:'day',cam:cam(X+2.2,1.9,6,X+5.2,1,-5,{dur:2.6,drift:V3(.05,0,-.08)})},{sky:'day',cam:frm(X+1.75,1.8,11,5.4,{dur:3})}],
   build(si){const U=.2,X0=this.X;const ec=stack(1.2,.92,X0-3.2,0,'blue'),fr=stack(1.2,.92,X0-1.7,0,'orange');
     const s17=sheet(bigTextTex(V('+17%'),C.orange),1.3,.82,X0+.7,0),s1=sheet(bigTextTex(V('−1%'),C.blue),1.3,.82,X0+2.3,0);
-    const lp=[V3(X0+3.7,.5,.4),V3(X0+4.4,.62,-1.2),V3(X0+5.1,.56,-3),V3(X0+5.7,.72,-5),V3(X0+6.2,.66,-7.2),V3(X0+6.7,.78,-9.6)];this.ride=lp;
+    const lp=[V3(X0+3.7,.5,.4),V3(X0+4.4,.62,-1.2),V3(X0+5.1,.56,-3),V3(X0+5.7,.72,-5),V3(X0+6.2,.66,-7.2),V3(X0+6.7,.78,-9.6)];
     const ln=tube(lp,.035,0xC8611E,1);
     const gl=tube([V3(X0+3.7,.5,.4),V3(X0+4.4,.62,-1.2),V3(X0+5.1,.56,-3),V3(X0+5.7,.72,-5),V3(X0+6.2,.66,-7.2),V3(X0+6.7,.78,-9.6)],.09,0xF0A46B,.35);
     tag(si,0,2.4,()=>V3(X0-3.2,ec.userData.h+.15,0),{n:V('22×'),l:L('E-commerce transactions since 2014'),cls:'blue'});
@@ -1596,10 +1596,48 @@ const PROPS=(()=>{const G=new THREE.Group();sceneMain.add(G);const defs={};let c
       beam.rotation.y=p*18;const fl=Math.max(0,Math.sin(p*Math.PI*7))**2*(1-down);domeM.emissiveIntensity=.4+fl*1.6;bm.opacity=.15+.3*fl;
       AL.style.opacity=(fl*.8*(p<.95?1:0)).toFixed(3);lab.material.opacity=sm((p-.2)/.1)*(1-down);if(p>=.99)AL.style.opacity=0;};});
 
+
+  // 05 publication rule: a rubber stamp slams PUBLISHED onto the monthly release
+  def('05',g=>{const D=new THREE.Group();g.add(D);
+    const doc=new THREE.Mesh(new THREE.PlaneGeometry(1.0,1.3),BAS({map:canvasTex(600,780,(x,w,h)=>{x.fillStyle='#FFFDF9';x.fillRect(0,0,w,h);x.fillStyle='#14213D';setFont(x,760,40,'semi-expanded');x.fillText('NCCC MONTHLY RELEASE',40,80);
+      setFont(x,500,26);x.fillStyle='#6B7280';x.fillText('Card transactions & fraud, by month',40,122);x.fillStyle='#D6D0C4';for(let i=0;i<11;i++)x.fillRect(40,170+i*46,w-80-(i%3)*60,18);})}));D.add(doc);
+    const ink=new THREE.Mesh(new THREE.PlaneGeometry(.8,.34),BAS({transparent:true,opacity:0,map:canvasTex(640,272,(x,w,h)=>{x.strokeStyle='#D23A3A';x.lineWidth=14;x.strokeRect(14,14,w-28,h-28);
+      x.fillStyle='#D23A3A';setFont(x,800,92,'semi-expanded');x.textAlign='center';x.fillText('PUBLISHED',w/2,138);setFont(x,700,46);x.fillText('use data up to month t−1',w/2,214);})}));ink.position.set(0,-.1,.002);ink.rotation.z=.12;D.add(ink);
+    const st=new THREE.Group();const wood=STD({color:0x8A5A35,roughness:.7}),rub=STD({color:0xB8262E,roughness:.8});
+    const bs=new THREE.Mesh(new THREE.BoxGeometry(.82,.12,.36),wood);bs.position.y=.1;st.add(bs);const pad=new THREE.Mesh(new THREE.BoxGeometry(.8,.04,.34),rub);pad.position.y=.02;st.add(pad);
+    const nk=new THREE.Mesh(new THREE.CylinderGeometry(.06,.08,.34,16),wood);nk.position.y=.33;st.add(nk);const kn=new THREE.Mesh(new THREE.SphereGeometry(.15,20,14),wood);kn.position.y=.56;st.add(kn);
+    st.rotation.x=Math.PI/2;D.add(st);
+    return p=>{const fall=clamp((p-.12)/.2),hit=p>=.32,lift=sm((p-.45)/.2),out=Math.pow(sm((p-.78)/.22),1.5);
+      const sh=hit?Math.exp(-(p-.32)*25)*Math.sin((p-.32)*120)*.03:0;
+      D.position.set(sh-out*3.4,-.05+sh*.6,-2.6);D.rotation.set(-.15,0,.04);
+      const ff=fall*fall;st.position.set(.25*(1-ff)+.6*lift,-.1+(1-ff)*1.0+lift*1.5,lerp(.8,.02,ff)+lift*.25);st.rotation.set(Math.PI/2-.55*(1-ff)-.5*lift,0,.12);st.scale.setScalar(.8);st.visible=p<.75;ink.material.opacity=hit?1:0;};});
+
+  // 14 RQ1: an EC line and a fraud line twist around each other, then let go
+  def('14',g=>{const mk=(ph,col)=>{const pts=[];for(let i=0;i<=200;i++){const u=i/200,a=u*Math.PI*9+ph,r=.26*(1-u*.2);pts.push(V3(Math.cos(a)*r,Math.sin(a)*r-.08,lerp(-16,-1.6,u)));}
+      const geo=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),600,.045,10,false);const m=new THREE.Mesh(geo,BAS({color:col,transparent:true}));g.add(m);return m;};
+    const A=mk(0,0x2F6DB5),B2=mk(Math.PI,0xE8833A);
+    const lab=new THREE.Mesh(new THREE.PlaneGeometry(1.0,.127),BAS({transparent:true,map:canvasTex(1100,140,(x,w,h)=>{setFont(x,760,58,'semi-expanded');x.textAlign='center';x.fillStyle='#2F6DB5';x.fillText('EC',w/2-260,90);
+      x.fillStyle='#14213D';x.fillText('×',w/2-150,90);x.fillStyle='#E8833A';x.fillText('FRAUD',w/2-20,90);x.fillStyle='#14213D';x.textAlign='left';x.fillText('· in step?',w/2+120,90);})}));lab.position.set(.4,.36,-2.6);g.add(lab);
+    return p=>{const k=sm(p/.55);[A,B2].forEach(m=>{m.geometry.setDrawRange(0,Math.floor(m.geometry.index.count*k/3)*3);m.material.opacity=1-sm((p-.8)/.2);});
+      g.children.forEach(c=>{if(c!==lab)c.rotation.z=p*3;});A.position.x=.55-sm((p-.6)/.3)*.9;B2.position.x=.55+sm((p-.6)/.3)*.9;lab.material.opacity=sm((p-.2)/.15)*(1-sm((p-.8)/.15));};});
+
+  // chapter 4 results: a card terminal prints the result slip
+  def('c4',g=>{const T=new THREE.Group();g.add(T);const dark=STD({color:0x1F2E52,roughness:.4,metalness:.3});
+    const body=new THREE.Mesh(new THREE.BoxGeometry(.9,.26,.42),dark);T.add(body);const slot=new THREE.Mesh(new THREE.BoxGeometry(.66,.02,.02),BAS({color:0x0B1020}));slot.position.set(0,-.13,.2);T.add(slot);
+    const scr=new THREE.Mesh(new THREE.PlaneGeometry(.38,.13),BAS({map:canvasTex(380,130,(x,w,h)=>{x.fillStyle='#BFE3C9';x.fillRect(0,0,w,h);x.fillStyle='#14213D';setFont(x,700,44);x.textAlign='center';x.fillText('RESULTS',w/2,84);})}));scr.position.set(0,.02,.211);T.add(scr);
+    const rt=canvasTex(600,1500,(x,w,h)=>{x.fillStyle='#FFFFFF';x.fillRect(0,0,w,h);x.fillStyle='#14213D';x.textAlign='center';x.font="700 44px 'Courier New',monospace";x.fillText('TW·CARD TERMINAL',w/2,90);
+      x.font="500 30px 'Courier New',monospace";x.fillText('2026/09  BQM TEAM 1',w/2,140);x.fillText('- - - - - - - - - - - - -',w/2,200);x.textAlign='left';
+      [['RQ1 same month','LINKED'],['RQ1 year/year','NO LINK'],['RQ2 EC data','NO GAIN'],['Best model','SARIMA'],['Test MAE','~8,100/mo'],['Next 12 months','490k']].forEach(([a,b],i)=>{x.fillText(a,40,290+i*120);x.textAlign='right';x.fillText(b,w-40,290+i*120);x.textAlign='left';});
+      x.textAlign='center';x.fillText('- - - - - - - - - - - - -',w/2,1040);x.font="800 64px 'Courier New',monospace";x.fillStyle='#C8611E';x.fillText('04 RESULTS',w/2,1160);
+      x.font="500 28px 'Courier New',monospace";x.fillStyle='#6B7280';x.fillText('keep this slip for your records',w/2,1250);});
+    const pg=new THREE.PlaneGeometry(.62,1.55);pg.translate(0,-.775,0);const paper=new THREE.Mesh(pg,BAS({map:rt,side:THREE.DoubleSide}));paper.position.set(0,-.13,.2);T.add(paper);
+    return p=>{const pop=EB(p,0,.25),k=sm((p-.18)/.5),out=Math.pow(sm((p-.8)/.2),1.6);T.position.set(0,lerp(1.4,.62,Math.min(pop,1.04))+out*1.6-.15,-3.7);T.rotation.x=.2;
+      paper.scale.y=Math.max(.001,k);rt.repeat.y=Math.max(.001,k);rt.offset.y=1-k;paper.rotation.x=-.08*Math.sin(p*9)*k;};});
   function start(k,d){const D=defs[k];if(!D)return false;if(cur)cur.g.visible=false;cur=D;T0=now();dur=d;D.g.visible=true;return true;}
   function stop(){if(cur){cur.g.visible=false;cur=null;$('alarm').style.opacity=0;}}
   function update(){if(!cur)return;const p=(now()-T0)/dur;if(p>1){stop();return;}G.position.copy(camera.position);G.quaternion.copy(camera.quaternion);G.updateMatrixWorld(true);cur.upd(p);}
-  return {start,stop,update};})();
+  function left(){return cur?Math.max(0,dur-(now()-T0)):0;}
+  return {start,stop,update,left};})();
 const SWIPE=(()=>{const g=new THREE.Group();const fm=new THREE.MeshBasicMaterial({map:CARDS.D[0],fog:false});
   g.add(new THREE.Mesh(CARDS.fg,fm),new THREE.Mesh(CARDS.bgm,new THREE.MeshBasicMaterial({map:CARDS.back,fog:false})));g.visible=false;sceneMain.add(g);
   let T0=-1,dur=1;const fw=V3(0,0,0),rt=V3(0,0,0),up=V3(0,0,0),Q2=new THREE.Quaternion(),E2=new THREE.Euler();
@@ -1733,15 +1771,15 @@ function goBeat(b,o={}){if(b<0||b>=BEATS.length)return;
   coaster=null;flight=null;PLANE.hide();MOSAIC.hide();PROPS.stop();
   if(!o.settled&&!o.instant&&prevB.s!==B.s&&B.s.type!=='flat'&&prevB.s.type!=='flat'&&!B.s.cover){
     const ride=prevB.s.ride&&prevB.k===prevB.s.beats.length-1?prevB.s.ride:null;
-    if(!ride&&prevB.s.fold&&B.s.type==='chap'&&prevB.k===prevB.s.beats.length-1){
+    if(!ride&&prevB.s.fold&&B.s.type==='chap'&&B.s.ch!==4&&prevB.k===prevB.s.beats.length-1){
       const kind=B.s.ch===3?'swirl':B.s.ch===4?'stream':'plane';
       flight=kind==='plane'?PLANE.make(prevB.s.fold(),B.s.ch,B.s.ch===2):MOSAIC.make(prevB.s.fold(),B.s.ch,kind);flight.kind=kind;flight.from={p:camFrom.p.clone(),t:camFrom.t.clone()};B.ov={p:flight.pF.clone(),t:flight.tF.clone()};
       flight.fs=flight.tw?1.2:FS;camDur=6.2/flight.fs;camDelay=0;coaster=null;arrive=5.45/flight.fs;updUI();updNotes();try{if(B.s.key||B.s.num)history.replaceState(null,'','#'+(B.s.key||('s'+B.s.num)));}catch(e){}return;}
     if(ride&&B.s.type==='chap'){const n=ride.length,e=ride[n-1],d=e.clone().sub(ride[n-2]).setY(0).normalize();
       const p=e.clone().addScaledVector(d,9).add(V3(0,4.6,1.7));B.ov={p,t:p.clone().addScaledVector(d,16).add(V3(0,-3.2,0))};}
     camDur=ride?3.4:Math.max(camDur,1.4);camDelay=0;coaster=FX.makePath(camFrom.p.clone(),camTarget(b).p,ride,camFrom.t.clone());
-    if(!PROPS.start(B.s.num,Math.max(1.9,camDur*1.15))&&(prevB.s.type==='chap'||prevB.s.cover))SWIPE.start(Math.min(camDur*.8,1.35),B.s.si);
-    if(B.s.type==='chap')FX.burst(B,b);}
+    if(!PROPS.start(B.s.type==='chap'?'c'+B.s.ch:B.s.num,Math.max(1.9,camDur*1.15))&&prevB.s.cover)SWIPE.start(Math.min(camDur*.8,1.35),B.s.si);
+    if(B.s.type==='chap'&&B.s.ch===1)FX.burst(B,b);}
   arrive=o.settled||o.instant||B.s.type==='flat'?0:camDelay+camDur*(coaster?(coaster.ride?.8:.6):.5);
   if(B.s.cover)arrive=0;
   if(o.instant){const k=camTarget(b);camNow.p.copy(k.p);camNow.t.copy(k.t);camFrom.p.copy(k.p);camFrom.t.copy(k.t);camDur=.001;ofsFrom=ofsNow=B.s.ofs||0;}
@@ -1756,7 +1794,7 @@ function updUI(){const B=BEATS[bi],s=B.s;
   const same=s.type==='scene'&&P.dataset.si===String(s.si)&&P.classList.contains('on');
   if(!same){P.classList.remove('on');TK.classList.remove('on');}CHP.classList.remove('on');CL.classList.remove('on');
   (updUI.ts||[]).forEach(clearTimeout);updUI.ts=[];const later=(f,ms)=>updUI.ts.push(setTimeout(f,ms));
-  const delay=Math.max(40,s.type==='chap'?arrive*1000:Math.min(arrive*1000,300));
+  const delay=Math.max(40,s.type==='chap'?Math.max(arrive*1000,PROPS.left()*1000-200):Math.min(arrive*1000,300));
   if(s.type==='scene'&&!s.cover&&!s.close){
     if(same){later(()=>P.querySelectorAll('p').forEach(p=>p.classList.toggle('vis',+p.dataset.b<=B.k)),delay);return progUI(s,B);}
     later(()=>{P.dataset.si=s.si;
