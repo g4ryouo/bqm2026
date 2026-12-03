@@ -88,6 +88,9 @@ body.idle{cursor:none}
 .tag>:first-child{border-radius:calc(var(--u)*.6) calc(var(--u)*.6) 0 0}.tag>:last-child{border-radius:0 0 calc(var(--u)*.6) calc(var(--u)*.6)}
 .tag>:only-child{border-radius:calc(var(--u)*.6)}
 .tag .l:only-child{padding:calc(var(--u)*.6) calc(var(--u)*1.1)}
+.tag:not(.axis)>:first-child{text-box-trim:trim-start;text-box-edge:cap alphabetic;padding-top:calc(var(--u)*.9)}
+.tag:not(.axis)>:last-child{text-box-trim:trim-end;text-box-edge:cap alphabetic;padding-bottom:calc(var(--u)*.9)}
+.tag:not(.axis)>.h+.l{padding-top:calc(var(--u)*.55)}
 .tag.axis{translate:-50% -50%}
 .tag.axis .l{background:rgba(255,253,249,.80);border-radius:calc(var(--u)*.4);padding:.18em .55em;font-size:calc(var(--u)*1.0);font-weight:650;color:var(--c);max-width:none;white-space:nowrap}
 .tag.axis.narrowaxis .l{white-space:normal;max-width:calc(var(--u)*13)}
