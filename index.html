@@ -91,6 +91,14 @@ body.idle{cursor:none}
 .tag:not(.axis)>:first-child{text-box-trim:trim-start;text-box-edge:cap alphabetic;padding-top:calc(var(--u)*.9)}
 .tag:not(.axis)>:last-child{text-box-trim:trim-end;text-box-edge:cap alphabetic;padding-bottom:calc(var(--u)*.9)}
 .tag:not(.axis)>.h+.l{padding-top:calc(var(--u)*.55)}
+.tag:not(.axis)>.h{white-space:nowrap}
+.tag:not(.axis)>.l{min-width:100%;box-sizing:border-box}
+@supports not (text-box-trim:trim-start){
+.tag:not(.axis)>.h:first-child{padding-top:calc(var(--u)*.55)}
+.tag:not(.axis)>.n:first-child{padding-top:calc(var(--u)*.6)}
+.tag:not(.axis)>.l:last-child{padding-bottom:calc(var(--u)*.57)}
+.tag:not(.axis)>.l:only-child{padding-top:calc(var(--u)*.6)}
+}
 .tag.axis{translate:-50% -50%}
 .tag.axis .l{background:rgba(255,253,249,.80);border-radius:calc(var(--u)*.4);padding:.18em .55em;font-size:calc(var(--u)*1.0);font-weight:650;color:var(--c);max-width:none;white-space:nowrap}
 .tag.axis.narrowaxis .l{white-space:normal;max-width:calc(var(--u)*13)}
